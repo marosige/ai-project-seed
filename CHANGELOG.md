@@ -4,6 +4,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/), versioning: [SemVer](ht
 
 ## [Unreleased]
 
+### Changed
+- Language rules: chat in the user's language with technical terms kept as is; commits, branches, PRs and docs always English
+
 ## [0.1.0] - 2026-12-09
 
 ### Added

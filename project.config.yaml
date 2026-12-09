@@ -81,8 +81,9 @@ agent:
     - Review gate passed (reviewer verdict APPROVE)
 
 communication:
-  chat_language: auto          # reply in the user's language
-  repo_language: en            # language of files, commits, docs
+  chat_language: auto          # reply in the language the user writes in
+  keep_terms_original: true    # technical terms, names, commands, code are not translated in chat
+  repo_language: en            # files, commits, branch names, PRs, docs: always English
   questions: only-what-matters # bundled, each with a proposed answer
 
 template:                      # where this project's frame came from (for pulling updates later)

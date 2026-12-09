@@ -19,7 +19,7 @@ feat/login   ●──●    ●        bug/typo            topic branches (squa
 | `<type>/<short-name>` | One topic | Whoever works on the topic |
 
 Topic prefixes: `feat/` new feature · `bug/` bug fix · `chore/` tooling/deps · `docs/` · `refactor/` · `test/` · `perf/` · `ci/` · `hotfix/` (urgent fix of `main`).
-Names: lowercase kebab-case, 2–4 words, e.g. `feat/user-login`, `bug/wrong-total`. Optional issue number: `feat/42-user-login`.
+Names: **English**, lowercase kebab-case, 2–4 words, e.g. `feat/user-login`, `bug/wrong-total`. Optional issue number: `feat/42-user-login`.
 
 **One topic = one branch = one thread.** See [AGENT_WORKFLOW.md](AGENT_WORKFLOW.md).
 
@@ -33,6 +33,8 @@ Names: lowercase kebab-case, 2–4 words, e.g. `feat/user-login`, `bug/wrong-tot
 5. PR into `dev`, **squash and merge**, delete the branch (and worktree: `./scripts/topic.sh clean feat/user-login`).
 
 ## 3. Commits – Conventional Commits
+
+Commit messages, branch names, PR titles and PR descriptions are always in **English**, whatever language the chat is in.
 
 ```
 <type>(<optional scope>)<!>: <imperative summary, max 72 chars>

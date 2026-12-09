@@ -72,7 +72,10 @@ Commits: [Conventional Commits](https://www.conventionalcommits.org/), small and
 
 ## 7. Communication
 
-- Reply in the user's language (`communication.chat_language: auto`); all repo files in `communication.repo_language` (default English).
+- **Chat:** reply in the language the user writes in (`communication.chat_language: auto`). Keep technical terms, identifiers, tool/product/person names,
+  commands and code in their original form; do not translate them (e.g. "pull request", "worktree", "merge", "branch", `dev`).
+- **Everything that goes into git is English:** commit messages (Conventional Commits), branch names, PR titles and descriptions, code comments, docs, changelog
+  (`communication.repo_language: en`). The user's language never leaks into the repo, unless the product itself is localized.
 - Be concise: what you did, what's next, open questions. No narration of every command.
 - Asking questions is welcome, but only the ones that matter: real preferences, expensive-to-undo choices, unclear requirements, version numbers.
   Don't ask what the repo or the context already answers, and don't pile up obvious yes/no questions. Bundle questions into one message and
