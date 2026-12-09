@@ -1,11 +1,9 @@
 # Contributing
 
-Full rules: [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md). Short version:
+Rules: [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md) and [docs/AGENT_WORKFLOW.md](docs/AGENT_WORKFLOW.md). Short version:
 
-1. Branch from `main`: `feat/short-description`
-2. Commit with Conventional Commits: `feat(scope): summary`
-3. Run lint + tests locally
-4. Open a PR with a Conventional-Commit title, fill the template
-5. Wait for green CI and 1 approval, then squash-merge
-
-Run `./scripts/init.sh` once after cloning.
+1. `./scripts/init.sh` once after cloning.
+2. `./scripts/topic.sh feat short-name` (branch from fresh `dev`; add `--worktree` for parallel work)
+3. Conventional Commits, small and often.
+4. Independent review (strongest model), then PR into `dev` (squash).
+5. Releases: `dev` → `main` via PR, tag `vX.Y.Z`.

@@ -47,24 +47,44 @@ quality:
   ci: github-actions
 
 git:                           # mirrors docs/GIT_WORKFLOW.md – change both together
-  default_branch: main
-  strategy: trunk-based
-  branch_prefixes: [feat, fix, chore, docs, refactor, test, perf, ci, hotfix]
+  main_branch: main            # released, tagged
+  integration_branch: dev      # topics merge here
+  strategy: two-branch + topic branches
+  topic_prefixes: [feat, bug, chore, docs, refactor, test, perf, ci, hotfix]
+  topic_from: dev              # always from freshly fetched dev
+  worktrees_for_parallel_work: true
   commit_convention: conventional-commits
-  merge_method: squash
+  merge_topic_into_dev: squash
+  merge_dev_into_main: merge-commit
   versioning: semver
   tag_format: "v{MAJOR}.{MINOR}.{PATCH}"
   require_pr: true
   require_ci_green: true
-  require_reviews: 1
+  require_review_gate: true
 
 agent:
   autonomy: pr-per-feature     # pr-per-feature | single-pr | ask-before-each-step
+  one_topic_per_thread: true
+  offer_new_thread_on_topic_change: true
+  models:
+    implementer: { model: sonnet, effort: medium }   # claude-sonnet
+    reviewer:    { model: opus,   effort: xhigh }    # independent, fresh context, before every merge into dev and on release PRs
   may_install_dependencies: true
   may_run_commands: true
-  must_ask_before: [deleting-files, changing-license, adding-paid-services, force-push]
+  may_use_git: true            # branch, commit, push topic branches, PR, merge into dev after review
+  must_ask_before: [release-or-tag, deleting-files, changing-license, adding-paid-services, force-push, rewriting-pushed-history]
   definition_of_done:
     - Acceptance criteria met
     - Tests added and passing
-    - Docs/CHANGELOG updated
+    - Docs / wireframe / CHANGELOG updated
     - CI green
+    - Review gate passed (reviewer verdict APPROVE)
+
+communication:
+  chat_language: auto          # reply in the user's language
+  repo_language: en            # language of files, commits, docs
+  questions: only-what-matters # bundled, each with a proposed answer
+
+template:                      # where this project's frame came from (for pulling updates later)
+  repo: marosige/ai-project-seed
+  version: 0.1.0

@@ -1,0 +1,7 @@
+---
+description: Project rules (base file is AGENTS.md)
+alwaysApply: true
+---
+
+Follow `AGENTS.md` in the repository root. It is the base for every agent in this repo.
+Also see `docs/GIT_WORKFLOW.md` and `docs/AGENT_WORKFLOW.md`.

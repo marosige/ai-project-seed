@@ -2,7 +2,7 @@ name: ci
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, dev]
     tags: ['v*']
 
 jobs:
@@ -19,6 +19,18 @@ jobs:
         run: |
           echo "$TITLE" | grep -Eq '^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9._/-]+\))?!?: .{1,72}$' \
             || { echo "PR title must follow Conventional Commits"; exit 1; }
+
+      - name: Branch names and PR target
+        if: github.event_name == 'pull_request'
+        env:
+          HEAD: ${{ github.head_ref }}
+          BASE: ${{ github.base_ref }}
+        run: |
+          echo "$HEAD" | grep -Eq '^(feat|bug|chore|docs|refactor|test|perf|ci|hotfix)/[a-z0-9][a-z0-9._-]*$|^dev$' \
+            || { echo "Branch '$HEAD' must be <type>/<short-name> (feat, bug, chore, docs, refactor, test, perf, ci, hotfix)"; exit 1; }
+          if [ "$BASE" = "main" ]; then
+            case "$HEAD" in dev|hotfix/*) ;; *) echo "PRs into main may only come from dev (release) or hotfix/*"; exit 1;; esac
+          fi
 
       - name: VERSION matches SemVer
         run: grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$' VERSION

@@ -1,102 +1,87 @@
 # Git workflow
 
-These rules apply to humans and AI agents equally.
+Applies to humans and AI agents equally. Two long-lived branches, short-lived topic branches.
 
-## 1. Branching – trunk-based
+```
+main   ●───────────────────────●──────────●      tagged releases (v1.2.0, v1.3.0)
+        \                     / merge      ↑ (merge commit)
+dev      ●──●──────●────●────●─────●───────●      integration, always green
+            \     / \  /      \   /
+feat/login   ●──●    ●        bug/typo            topic branches (squash into dev)
+```
 
-- `main` is the only long-lived branch. It must always build, pass tests and be releasable.
-- All work happens on **short-lived branches** (target: merged within 1–3 days) created from `main`.
-- Name: `<type>/<short-kebab-description>` or with issue/feature ID: `feat/F-002-dashboard`.
+## 1. Branches
 
-| Prefix | Use |
-|---|---|
-| `feat/` | New feature |
-| `fix/` | Bug fix |
-| `hotfix/` | Urgent production fix (branches from the latest release tag) |
-| `refactor/` | Behavior-preserving change |
-| `perf/` | Performance |
-| `test/` | Tests only |
-| `docs/` | Documentation only |
-| `chore/` | Tooling, deps, housekeeping |
-| `ci/` | CI/CD changes |
-| `release/` | Optional: stabilization of a release, only when really needed |
+| Branch | Purpose | Who writes to it |
+|---|---|---|
+| `main` | Released code. Every commit on it is a release, tagged `vX.Y.Z`. | Only release PRs (`dev` → `main`) and hotfixes |
+| `dev` | Integration. Finished topics land here. Always builds and passes tests. | Only PRs from topic branches |
+| `<type>/<short-name>` | One topic | Whoever works on the topic |
 
-- Agent branches: same names, optionally prefixed `ai/` (e.g. `ai/feat/F-001-sign-in`) if you want to tell them apart.
-- Delete the branch after merge.
+Topic prefixes: `feat/` new feature · `bug/` bug fix · `chore/` tooling/deps · `docs/` · `refactor/` · `test/` · `perf/` · `ci/` · `hotfix/` (urgent fix of `main`).
+Names: lowercase kebab-case, 2–4 words, e.g. `feat/user-login`, `bug/wrong-total`. Optional issue number: `feat/42-user-login`.
 
-## 2. Commits – Conventional Commits
+**One topic = one branch = one thread.** See [AGENT_WORKFLOW.md](AGENT_WORKFLOW.md).
+
+## 2. Day-to-day flow
+
+1. Start from fresh dev: `./scripts/topic.sh feat user-login` (does `fetch`, updates `dev`, branches off it).
+   Parallel topics: `./scripts/topic.sh feat user-login --worktree` (separate folder, see AGENT_WORKFLOW).
+2. Commit small and often on the topic branch (Conventional Commits). Push it.
+3. Keep it current: `git fetch && git rebase origin/dev` (your own branch only).
+4. Done = definition of done in AGENTS.md §6, then the **review gate** (independent review by the strongest model).
+5. PR into `dev`, **squash and merge**, delete the branch (and worktree: `./scripts/topic.sh clean feat/user-login`).
+
+## 3. Commits – Conventional Commits
 
 ```
 <type>(<optional scope>)<!>: <imperative summary, max 72 chars>
 
-<optional body: what and why, wrapped at 80>
+<optional body: what and why>
 
 <optional footer: Refs #12, BREAKING CHANGE: ..., Co-Authored-By: ...>
 ```
 
 Types: `feat fix docs style refactor perf test build ci chore revert`.
+`feat` → MINOR, `fix`/`perf` → PATCH, `!` or `BREAKING CHANGE:` → MAJOR.
+PR title = a valid Conventional Commit (it becomes the squash commit on `dev`).
 
-- `feat` → MINOR bump, `fix`/`perf` → PATCH bump, `!` or `BREAKING CHANGE:` → MAJOR bump.
-- One logical change per commit. Don't commit secrets, build output, or `.env` files.
-- Examples:
-  - `feat(auth): add email login`
-  - `fix(api): return 404 for unknown item`
-  - `feat(api)!: rename /items to /v2/items`
+## 4. Pull requests
 
-## 3. Pull requests
+- Base is `dev` (never `main`, except release and hotfix PRs).
+- CI green, review gate passed (reviewer verdict `APPROVE` pasted/linked in the PR), up to date with `dev`, conversations resolved.
+- Keep PRs small (≲ 400 changed lines). Split bigger topics into several branches.
 
-- No direct pushes to `main`. Everything goes through a PR.
-- PR title = a valid Conventional Commit (it becomes the squash commit message).
-- Merge method: **squash and merge** → linear history.
-- Requirements to merge: CI green, 1 approval, branch up to date with `main`, all conversations resolved.
-- Keep PRs small (≲ 400 changed lines). Split bigger work.
-- Fill in the PR template; link the feature ID (`F-00x`) or issue.
-- Draft PRs are welcome for early feedback.
+## 5. Versioning – SemVer 2.0.0
 
-## 4. Versioning – SemVer 2.0.0
+`MAJOR.MINOR.PATCH`; `0.y.z` = initial development. Pre-releases: `1.2.0-rc.1`.
+`VERSION`, the package manifest and the git tag must agree.
 
-`MAJOR.MINOR.PATCH`
+## 6. Releasing (dev → main)
 
-- MAJOR: breaking change to public API/behavior
-- MINOR: backwards-compatible feature
-- PATCH: backwards-compatible fix
-- `0.y.z` = initial development; anything may change. Move to `1.0.0` when the public API is considered stable.
-- Pre-releases: `1.2.0-rc.1`, `1.2.0-beta.2`.
-- The `VERSION` file, the package manifest and the git tag must agree.
+When enough finished work has collected on `dev`:
 
-## 5. Releasing
+1. Branch `chore/release-vX.Y.Z` from `dev`: move `CHANGELOG.md` *Unreleased* under the new version/date, bump `VERSION` (+ manifest).
+2. PR `dev` → `main`. Run the review gate on the whole range (`origin/main..dev`).
+3. **Merge with a merge commit** (not squash, so `dev` and `main` histories stay related).
+4. Tag the merge commit: `git tag -a vX.Y.Z -m "vX.Y.Z" && git push origin vX.Y.Z`. CI publishes the GitHub Release.
+5. Make sure `dev` contains `main` (`git checkout dev && git merge --ff-only origin/main`; if not fast-forward, open a back-merge PR).
 
-1. Make sure `main` is green.
-2. Update `CHANGELOG.md` (move *Unreleased* entries under the new version and date) – format: [Keep a Changelog](https://keepachangelog.com/).
-3. Bump `VERSION` (and the manifest) in a `chore(release): vX.Y.Z` commit via PR.
-4. Tag the merge commit: `git tag -a vX.Y.Z -m "vX.Y.Z" && git push origin vX.Y.Z`.
-5. CI builds and publishes the GitHub Release from the tag.
-- Tags are immutable. Never move or delete a published tag; ship a new patch instead.
+Releasing needs the owner's confirmation (agents ask first). Tags are immutable: ship a new patch instead of moving one.
 
-## 6. Hotfixes
+## 7. Hotfixes
 
-Branch `hotfix/<desc>` from the affected tag (or `main` if it equals the tag), fix, PR into `main`, release a PATCH, then cherry-pick to any maintained `release/x.y` branch.
+`hotfix/<name>` from `main` → PR into `main` → tag a PATCH → back-merge `main` into `dev` the same day.
 
-## 7. Protected `main` (set once in GitHub → Settings → Branches)
+## 8. Protected branches (set once in GitHub → Settings → Rules)
 
-- Require a pull request before merging (1 approval)
-- Require status checks to pass (`ci`)
-- Require linear history
-- Block force pushes and deletions
-- Restrict who can push tags `v*`
+`main` and `dev`: require PR, require status check `ci`, require linear history on `dev` (squash only), block force push and deletion.
+Tags `v*`: only maintainers can create/delete.
 
-## 8. History hygiene
+## 9. Hygiene
 
-- Never force-push shared branches. Force-push on your own feature branch only with `--force-with-lease`.
-- Rebase your branch on `main` rather than merging `main` into it.
-- Large binaries: use Git LFS or external storage.
-- Secrets leaked? Rotate first, then clean history.
-
-## 9. Extra rules for AI agents
-
-- Work only on a branch, never on `main`.
-- One feature (`F-xxx`) per PR unless told otherwise.
-- Never rewrite published history or touch tags.
-- Never commit credentials; use `.env.example` with placeholders.
-- Add the attribution trailer your tool requires (e.g. `Co-Authored-By:`).
-- When unsure about a requirement, add a question to the PR description instead of guessing silently.
+- Never force-push `main`/`dev`. On your own topic branch only `--force-with-lease`.
+- Rebase topic branches on `dev`; never merge `dev` into them.
+- No secrets in git. Rotate first if one leaks, then clean history.
+- Delete merged branches and worktrees; `./scripts/topic.sh list` shows what is open.
+- The very first commit of a brand-new repository goes straight to `main` (there is no `dev` yet); then create `dev` from it. That is the only exception.

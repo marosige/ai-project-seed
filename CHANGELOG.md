@@ -1,8 +1,15 @@
 # Changelog
 
-All notable changes are documented here. Format: [Keep a Changelog](https://keepachangelog.com/), versioning: [SemVer](https://semver.org/).
+Format: [Keep a Changelog](https://keepachangelog.com/), versioning: [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-09
+
 ### Added
-- Initial project seed.
+- Frame: `project.config.yaml`, wireframe template, `AGENTS.md` base rules for all agents
+- Two-branch model (`main` + `dev`), topic branches `feat/` `bug/` ..., worktrees for parallel work
+- One topic = one thread, topic-drift handoff, review gate (Sonnet implements, Opus reviews)
+- Modes: new project and adopting an existing repository
+- `scripts/topic.sh`, `scripts/init.sh` (hooks), CI checks, PR template
+- Claude Code config (`.claude/`), pointer files for Gemini CLI, Copilot, Cursor
