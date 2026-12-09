@@ -1,0 +1,70 @@
+# ─────────────────────────────────────────────────────────────
+# project.config.yaml – the input the AI agent builds from.
+# Fill in every field marked REQUIRED. Delete what you don't need.
+# ─────────────────────────────────────────────────────────────
+project:
+  name: my-software            # REQUIRED  kebab-case, used for package/repo name
+  title: My Software           # human-readable
+  description: >               # REQUIRED  1–3 sentences: what problem it solves, for whom
+    Describe the software here.
+  type: web-app                # REQUIRED  web-app | api | cli | mobile-app | desktop-app | library | data-pipeline | bot | game
+  language: en                 # UI / docs language
+  license: MIT
+  version: 0.1.0               # must match the VERSION file
+
+stack:                         # leave "auto" to let the agent choose and justify in docs/ADR-0001.md
+  language: auto               # e.g. typescript | python | go | rust | kotlin | swift
+  framework: auto              # e.g. nextjs | fastapi | express | django | flutter
+  database: auto               # none | sqlite | postgres | mysql | mongodb
+  package_manager: auto        # npm | pnpm | uv | poetry | cargo | go-mod
+  hosting: auto                # none | docker | vercel | fly | aws | azure | gcp
+
+features:                      # REQUIRED  ordered by priority; the agent builds top-down, one PR per item
+  - id: F-001
+    name: User sign-in
+    priority: must             # must | should | could
+    acceptance:
+      - User can register with email + password
+      - User can log out
+  - id: F-002
+    name: Dashboard
+    priority: should
+    acceptance:
+      - Shows the last 10 items
+
+non_functional:
+  platforms: [linux, macos, windows]
+  accessibility: WCAG-AA
+  performance: "p95 response < 300 ms"
+  security: [no-secrets-in-repo, dependency-audit-in-ci, input-validation]
+  privacy: "GDPR-ready; no tracking without consent"
+
+quality:
+  tests: required              # required | optional | none
+  min_coverage: 70             # percent
+  linter: auto
+  formatter: auto
+  ci: github-actions
+
+git:                           # mirrors docs/GIT_WORKFLOW.md – change both together
+  default_branch: main
+  strategy: trunk-based
+  branch_prefixes: [feat, fix, chore, docs, refactor, test, perf, ci, hotfix]
+  commit_convention: conventional-commits
+  merge_method: squash
+  versioning: semver
+  tag_format: "v{MAJOR}.{MINOR}.{PATCH}"
+  require_pr: true
+  require_ci_green: true
+  require_reviews: 1
+
+agent:
+  autonomy: pr-per-feature     # pr-per-feature | single-pr | ask-before-each-step
+  may_install_dependencies: true
+  may_run_commands: true
+  must_ask_before: [deleting-files, changing-license, adding-paid-services, force-push]
+  definition_of_done:
+    - Acceptance criteria met
+    - Tests added and passing
+    - Docs/CHANGELOG updated
+    - CI green
