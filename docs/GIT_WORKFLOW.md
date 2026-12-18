@@ -7,7 +7,7 @@ main   ●─────────────────────●─�
         \                   / merge   ↑
 dev      ●─●─●──●──●─●─●───●─────────●     free integration branch
               \  /   \ /
-feat/login     ●─●    ●  bug/typo          Feature branches mode only
+feat/login     ●─●    ●  fix/typo          Feature branches mode only
 ```
 
 ## Branches
@@ -18,7 +18,9 @@ feat/login     ●─●    ●  bug/typo          Feature branches mode only
 | `dev` | Integration. Loosely managed, should build. | **Dev only:** commits directly. **Feature branches:** merges from topic branches |
 | `<type>/<short-name>` | One topic | Whoever works on it |
 
-Topic types: `feat bug chore docs refactor test perf ci hotfix`. Names: English, lowercase kebab-case, 2–4 words (`feat/user-login`).
+Branch = Conventional Commits type + slug of the task title, chosen by the agent automatically: `feat/user-login`, `fix/wrong-total`.
+Types: `feat fix chore docs refactor perf test build ci` (+ `hotfix` for urgent fixes of `main`). English, lowercase kebab-case, 2–4 words. Never tool-generated names like `claude/…`.
+The repo should read like a normal professional project: tidy branches, Conventional Commits, clear history.
 
 ## Two modes (chosen per session, see AGENT_WORKFLOW)
 

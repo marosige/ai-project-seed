@@ -19,7 +19,8 @@ stack:                         # leave "auto" to let the agent choose and justif
   framework: auto              # e.g. nextjs | fastapi | express | django | flutter
   database: auto               # none | sqlite | postgres | mysql | mongodb
   package_manager: auto        # npm | pnpm | uv | poetry | cargo | go-mod
-  hosting: auto                # none | docker | vercel | fly | aws | azure | gcp
+  hosting: auto                # none | github-pages | netlify | docker | vercel | fly | aws | azure | gcp
+  domain: ""                   # live domain, e.g. project.example.com (see docs/DEPLOYMENT.md)
 
 features:                      # OPTIONAL  high-level scope. The working list is BOARD.md; reference F-ids there
   - id: F-001
@@ -53,7 +54,7 @@ git:                           # mirrors docs/GIT_WORKFLOW.md – change both to
   integration_branch: dev      # topics merge here
   strategy: main + dev, topic branches in Feature branches mode
   branch_mode_default: ask     # ask each session (dev-only | feature | ask), saved as `git config ai.branchMode`
-  topic_prefixes: [feat, bug, chore, docs, refactor, test, perf, ci, hotfix]
+  topic_prefixes: [feat, fix, chore, docs, refactor, test, perf, build, ci, hotfix]   # Conventional Commits types
   topic_from: dev              # always from freshly fetched dev (Feature branches mode)
   worktrees_for_parallel_work: true
   commit_convention: conventional-commits

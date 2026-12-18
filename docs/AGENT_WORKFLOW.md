@@ -7,7 +7,7 @@ At the start of every new session ask once (choice menu if available, else numbe
 | Question | Options |
 |---|---|
 | Branch mode | **Dev only**: work on `dev`. **Feature branches**: topic branches off `dev`. |
-| Presence | **Together** or **AFK** |
+| Presence | **Together** (capture mode) or **AFK** |
 | What is on your mind? | Free text: complaint, request, feature text |
 
 Then save the branch mode: `git config ai.branchMode dev-only` or `feature` (the commit hook reads it).
@@ -17,10 +17,14 @@ Recommend **Dev only** while the project is young and the owner reviews everythi
 
 `/board` (any tool: ask "status"): short TLDR of the current work and the board. Backlog shows only the 3–5 most relevant tasks; `/board backlog` shows all, `/board <words>` searches.
 
-## Together mode
+## Together mode (capture mode)
 
-The owner is present. Work on **one task at a time** (or one tightly coupled group) unless the owner asks otherwise:
-code → say how to test (2–4 bullets) → wait → fix → repeat. Stay on it until the owner says done; remarks about other things go to the board, not into the code.
+The owner is present but busy writing or speaking: tasks, test findings, complaints. This is the one working mode at the computer, in Dev only and Feature branches alike.
+
+- **Stay silent.** No replies, no questions, no commentary while the owner is capturing: the owner must not be pulled off their train of thought. If the tool forces a reply, make it one short line (`T-014, T-015 noted`).
+- **Capture → board → build.** Every item goes to `BOARD.md` right away (merged into existing tasks where they overlap), then the agent starts building without waiting, group by group, like AFK. By the time the owner finishes, part of it may already be done.
+- **Report once** when the owner says they are done (or asks): TLDR with done / how to test / needs a decision. Then the owner tests, dictates findings the same silent way, and the loop repeats until the owner says done.
+- Bugs still go one at a time, and parked questions go on the task (`blocked: needs owner`), not into the chat.
 
 ## AFK mode
 
@@ -44,7 +48,7 @@ The owner writes one long text with many wishes. The agent:
 
 1. Splits it into tasks (one concern each), writes them to `BOARD.md` in human-readable form, like a real project board.
 2. **Merges** anything that belongs to an existing task into that task instead of adding a new one.
-3. **Groups** tasks (same area or dependency), orders the groups, and proposes how to run: Together = stop after each group to test; AFK = run through.
+3. **Groups** tasks (same area or dependency), orders the groups, and proposes how to run: both modes build group by group without waiting; Together reports once when the owner says they are done, AFK when the run ends.
 4. Builds the groups. Features: a group at a time, many tasks in one go. Bugs: one at a time, board kept current.
 5. Polish loop: after testing, the owner's feedback goes into the task notes and the task is fixed until the owner says done. Only then → Done.
 
@@ -94,3 +98,14 @@ First step: Read AGENTS.md, then <concrete next action>
 ## Session end
 
 Committed and pushed, board current, next step written down, nothing half-done in the tree.
+
+## Where to work
+
+- **Anywhere is allowed**, including mobile and cloud sessions (rules, board, small changes, AFK runs started from the phone).
+- **Recommend the computer** (local clone) when it matters: Mac app and web app development, WoW addon (game folder), anything that needs a local build, simulator or device. Say so in one line, do not refuse.
+- The owner's explicit choice always wins.
+
+## Testing: what runs where
+
+- Default: develop against `main` as the stable base.
+- To test, switch to `dev` or the feature branch yourself and tell the owner what to do: reload the game, restart the hub, open the URL, which build was made (Mac app: where the build is). Details and links: [DEPLOYMENT.md](DEPLOYMENT.md).

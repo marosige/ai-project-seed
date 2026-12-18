@@ -5,7 +5,7 @@
 #   scripts/topic.sh clean feat/user-login      # remove worktree + merged local branch
 #   scripts/topic.sh list                       # open topics
 set -e
-TYPES="feat bug chore docs refactor test perf ci hotfix"
+TYPES="feat fix chore docs refactor test perf build ci hotfix"
 BASE=dev
 root=$(git rev-parse --show-toplevel)
 repo=$(basename "$root")
@@ -38,6 +38,7 @@ type="$1"; name="$2"; mode="$3"
 echo " $TYPES " | grep -q " $type " || die "unknown type '$type'"
 name=$(echo "$name" | tr 'A-Z _' 'a-z--' | sed 's/[^a-z0-9._-]//g; s/--*/-/g; s/^-//; s/-$//')
 [ -n "$name" ] || die "empty name"
+name=$(echo "$name" | cut -d- -f1-4)   # derived from the task title, kept to 4 words
 branch="$type/$name"
 
 git fetch -q origin

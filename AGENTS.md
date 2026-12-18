@@ -3,6 +3,9 @@
 Single source of truth. Tool files (`CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.cursor/rules/`) only point here and add tool-only details.
 If they disagree with this file, this file wins.
 
+**Goal:** a hobby project worked with the discipline of a serious company project: tidy repo, clean history, tested releases, readable by humans.
+**Owner override:** the owner is the admin. An explicit instruction from the owner overrides any rule here, once or for the session. Rules never lock the owner out.
+
 This repo is a template and the frame itself: `project.config.yaml` (what) + `docs/WIREFRAME.md` (look/flow) + `BOARD.md` (tasks) + these rules (how we work).
 
 ## 0. Which mode?
@@ -39,16 +42,17 @@ Full text: [docs/AGENT_WORKFLOW.md](docs/AGENT_WORKFLOW.md). Short:
 - **Bugs:** one at a time. Every observation, bug or idea that comes up goes to the board, never into silent extra work.
 - **Merge, don't multiply:** new input about an existing task is written into that task. No 10 tasks about one thing.
 - **Polish until "done":** a task stays in focus until the owner says it is done. Only then does it move to Done. Nothing else is coded meanwhile unless asked.
-- **Together:** one task (or one tightly coupled group) at a time: code, owner tests, code, owner tests.
-- **AFK:** works through the chosen tasks alone, prepares a test list for the return.
+- **Together (capture mode):** the owner types or speaks tasks and test findings. Do **not** answer, ask or comment; write them to the board and start building at once, in the background, like AFK.
+  Speak only when the owner says they are done, asks something, or a real blocker stops work. Then one TLDR: done, how to test, open decisions. Same for typed and voice input, in every branch mode.
+- **AFK:** works alone through the chosen tasks alone, prepares a test list for the return.
 - Manage the board yourself: groups, order, merging, splitting, priorities. The owner should only have to decide and test.
 
 ## 4. Branches (details: [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md))
 
 - `main`: serious, stable versions. Not every commit on it needs a version tag. `dev`: free integration branch.
 - **Dev only:** work and commit directly on `dev`. Small commits, task id in the footer.
-- **Feature branches:** `feat/<name>`, `bug/<name>` (also `chore/ docs/ refactor/ test/ perf/ ci/`) from fresh `dev`, merged back into `dev` when the owner is happy.
-  Create with `./scripts/topic.sh <type> <name>` (`--worktree` for parallel work).
+- **Feature branches:** `<type>/<name>` from fresh `dev`, merged back into `dev` when the owner is happy. Type = Conventional Commits type (`feat fix chore docs refactor perf test build ci`), name = short slug of the task title (`feat/user-login`, `fix/wrong-total`).
+  The agent names and creates branches itself (`./scripts/topic.sh <type> <name>`, `--worktree` for parallel work), never `claude/…` or other tool names. Keep the repo tidy enough for a human to read: clean branch list, delete merged branches.
 - Never commit to `main`. Release `dev` → `main` only when **every Todo task is Done**, unless the owner explicitly says to ship with open Todo.
 
 ## 5. Git rights
@@ -84,6 +88,7 @@ Acceptance of the task met · tests added/updated and passing · docs, `CHANGELO
 | `project.config.yaml` | What to build, stack, git + agent settings |
 | `BOARD.md` | Task board: Todo, In progress, Testing, Backlog, Done |
 | `docs/WIREFRAME.md` | Screens, flows, data model |
+| `docs/DEPLOYMENT.md` | Live vs test versions, hosting, links |
 | `docs/rules/` | Rules that apply only to some project types |
 | `docs/GIT_WORKFLOW.md` | Branching, commits, versioning, releases |
 | `docs/AGENT_WORKFLOW.md` | Session menu, Together/AFK, intake, board, review gate |

@@ -26,8 +26,8 @@ jobs:
           HEAD: ${{ github.head_ref }}
           BASE: ${{ github.base_ref }}
         run: |
-          echo "$HEAD" | grep -Eq '^(feat|bug|chore|docs|refactor|test|perf|ci|hotfix)/[a-z0-9][a-z0-9._-]*$|^dev$' \
-            || { echo "Branch '$HEAD' must be <type>/<short-name> (feat, bug, chore, docs, refactor, test, perf, ci, hotfix)"; exit 1; }
+          echo "$HEAD" | grep -Eq '^(feat|fix|chore|docs|refactor|test|perf|build|ci|hotfix)/[a-z0-9][a-z0-9._-]*$|^dev$' \
+            || { echo "Branch '$HEAD' must be <type>/<short-name> (feat, fix, chore, docs, refactor, test, perf, build, ci, hotfix)"; exit 1; }
           if [ "$BASE" = "main" ]; then
             case "$HEAD" in dev|hotfix/*) ;; *) echo "PRs into main may only come from dev (release) or hotfix/*"; exit 1;; esac
           fi

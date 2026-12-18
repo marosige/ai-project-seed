@@ -10,8 +10,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/), versioning: [SemVer](ht
 - `/board` status command (work + board TLDR, short backlog)
 - AFK mode with task selection and optional keep-awake (`scripts/keep-awake.sh`)
 - `docs/rules/`: per project type rules (web app/PWA, Mac app, Android + TV, WoW addon, input, controller, settings page)
+- `docs/DEPLOYMENT.md`: live (`main`) vs test (`dev`) versions, hosting and DNS checklist
+- Together mode is now silent capture mode: agent notes tasks and builds in the background
+- Owner override and "serious project" goal in `AGENTS.md`; where-to-work guidance (mobile ok, computer recommended)
 
 ### Changed
+- Branch types follow Conventional Commits (`fix/` replaces `bug/`); branch names derive from the task title
 - Language rules: chat in the user's language; everything in the repo English (files, code, commits, docs)
 - `main` = serious versions, tags optional; `dev` is free; release needs no open Todo
 - Commit hook allows `dev` in Dev only mode (`git config ai.branchMode dev-only`)

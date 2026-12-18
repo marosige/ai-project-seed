@@ -22,7 +22,7 @@ then tell the agent: *"Read AGENTS.md and bootstrap this project: <idea>"* ([det
 | Language | Chat in your language, everything in the repo in English |
 | Session start | Menu: **Dev only** or **Feature branches**, **Together** or **AFK**, plus a free text box |
 | Feature request | One long text → tasks on [`BOARD.md`](BOARD.md), merged and grouped by the agent |
-| Together | One task at a time: code, you test, code, you test, until you say done |
+| Together | You write or speak tasks and findings, the agent stays silent, builds in the background, reports once when you say done |
 | AFK | Agent lists Todo + Backlog, you pick (`todo 1-5, backlog 3,8` / `until I'm back`), optional keep-awake |
 | Board | Backlog → Todo → In progress → Testing → **Done** (only you set Done) |
 | Branches | `main` = serious versions (tags optional) · `dev` = free · feature branches in the second mode |
