@@ -19,7 +19,7 @@ stack:                         # leave "auto" to let the agent choose and justif
   package_manager: auto        # npm | pnpm | uv | poetry | cargo | go-mod
   hosting: auto                # none | docker | vercel | fly | aws | azure | gcp
 
-features:                      # REQUIRED  ordered by priority; the agent builds top-down, one PR per item
+features:                      # REQUIRED  ordered by priority; select work as described in docs/AGENT_WORKFLOW.md
   - id: F-001
     name: User sign-in
     priority: must             # must | should | could
@@ -65,17 +65,18 @@ git:                           # mirrors docs/GIT_WORKFLOW.md – change both to
 agent:
   autonomy: pr-per-feature     # pr-per-feature | single-pr | ask-before-each-step
   one_topic_per_thread: true
-  offer_new_thread_on_topic_change: true
+  offer_new_thread_on_topic_change: true  # queue new requests first; use a separate thread when selected
   models:
     implementer: { model: sonnet, effort: medium }   # claude-sonnet
     reviewer:    { model: opus,   effort: xhigh }    # independent, fresh context, before every merge into dev and on release PRs
   may_install_dependencies: true
   may_run_commands: true
-  may_use_git: true            # branch, commit, push topic branches, PR, merge into dev after review
-  must_ask_before: [release-or-tag, deleting-files, changing-license, adding-paid-services, force-push, rewriting-pushed-history]
+  may_use_git: true            # branch, commit, push topic branches, PR; merges require review and user approval
+  must_ask_before: [merge, release-or-tag, deleting-files, changing-license, adding-paid-services, force-push, rewriting-pushed-history]
   definition_of_done:
     - Acceptance criteria met
     - Tests added and passing
+    - User testing completed and merge approved
     - Docs / wireframe / CHANGELOG updated
     - CI green
     - Review gate passed (reviewer verdict APPROVE)

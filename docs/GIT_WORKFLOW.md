@@ -26,11 +26,15 @@ Names: **English**, lowercase kebab-case, 2–4 words, e.g. `feat/user-login`, `
 ## 2. Day-to-day flow
 
 1. Start from fresh dev: `./scripts/topic.sh feat user-login` (does `fetch`, updates `dev`, branches off it).
-   Parallel topics: `./scripts/topic.sh feat user-login --worktree` (separate folder, see AGENT_WORKFLOW).
+   In AFK mode, parallel topics use `./scripts/topic.sh feat user-login --worktree` (separate folder, see AGENT_WORKFLOW).
 2. Commit small and often on the topic branch (Conventional Commits). Push it.
 3. Keep it current: `git fetch && git rebase origin/dev` (your own branch only).
 4. Done = definition of done in AGENTS.md §6, then the **review gate** (independent review by the strongest model).
-5. PR into `dev`, **squash and merge**, delete the branch (and worktree: `./scripts/topic.sh clean feat/user-login`).
+5. PR into `dev`; obtain the user's approval for this merge, then **squash and merge** and delete the branch
+   (and worktree: `./scripts/topic.sh clean feat/user-login`).
+
+In normal mode, finish one task through user testing and merge before starting another. AFK tasks stop after initial agent testing
+on their separate branches and wait for the user; follow the [end-of-AFK ritual](AGENT_WORKFLOW.md#end-of-afk-ritual) before merging.
 
 ## 3. Commits – Conventional Commits
 
@@ -52,6 +56,7 @@ PR title = a valid Conventional Commit (it becomes the squash commit on `dev`).
 
 - Base is `dev` (never `main`, except release and hotfix PRs).
 - CI green, review gate passed (reviewer verdict `APPROVE` pasted/linked in the PR), up to date with `dev`, conversations resolved.
+- Obtain the user's approval for each merge, including release and hotfix merges.
 - Keep PRs small (≲ 400 changed lines). Split bigger topics into several branches.
 
 ## 5. Versioning – SemVer 2.0.0
@@ -65,9 +70,9 @@ When enough finished work has collected on `dev`:
 
 1. Branch `chore/release-vX.Y.Z` from `dev`: move `CHANGELOG.md` *Unreleased* under the new version/date, bump `VERSION` (+ manifest).
 2. PR `dev` → `main`. Run the review gate on the whole range (`origin/main..dev`).
-3. **Merge with a merge commit** (not squash, so `dev` and `main` histories stay related).
+3. Obtain the user's approval for this merge, then **merge with a merge commit** (not squash, so `dev` and `main` histories stay related).
 4. Tag the merge commit: `git tag -a vX.Y.Z -m "vX.Y.Z" && git push origin vX.Y.Z`. CI publishes the GitHub Release.
-5. Make sure `dev` contains `main` (`git checkout dev && git merge --ff-only origin/main`; if not fast-forward, open a back-merge PR).
+5. Make sure `dev` contains `main`; obtain the user's approval before a fast-forward merge or a back-merge PR merge.
 
 Releasing needs the owner's confirmation (agents ask first). Tags are immutable: ship a new patch instead of moving one.
 

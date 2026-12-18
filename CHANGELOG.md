@@ -6,6 +6,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/), versioning: [SemVer](ht
 
 ### Changed
 - Language rules: chat in the user's language with technical terms kept as is; commits, branches, PRs and docs always English
+- Define normal single-task work, AFK parallel preparation, backlog selection and the end-of-AFK user testing ritual
+- Add concise, status-aware backlog overviews on request or occasionally
+- Require approval for every merge; clarify assigned AFK work, Mac wake behavior and repeated failed fixes
+- Add World of Warcraft addon Developer Options and diagnostic export rules
 
 ## [0.1.0] - 2026-12-09
 

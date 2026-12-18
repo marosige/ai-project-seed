@@ -30,9 +30,11 @@ docs/*.md (rules)   ─┘        ▲ CLAUDE.md · GEMINI.md · copilot · curso
 |---|---|
 | Branches | `main` (released, tagged) + `dev` (integration). Nobody commits to them directly. |
 | Topics | One topic = one chat thread = one branch: `feat/<short-name>`, `bug/<short-name>` (+ `chore/ docs/ refactor/ ...`), always from fresh `dev`. |
-| Topic drift | If you start a new topic mid-chat, the agent offers to move it to a new thread (with a handoff prompt). |
-| Parallel work | One **git worktree** per topic. One task only → just keep working on its branch in the normal checkout. |
-| Git rights | Agents run routine git themselves: branch, commit, push, PR, merge into `dev` after review. They ask before releasing, rewriting pushed history, or deleting others' branches. |
+| New requests | Add them to the matching backlog item or a new one; select the next task from a menu when idle. |
+| Normal work | One active task through user testing, review and merge before starting the next. |
+| AFK work | When explicitly enabled, prepare tasks in parallel on separate branches and worktrees through initial agent testing; they wait for your return. |
+| End of AFK | Review the task statuses and test one at a time; finish and merge it before moving to another. |
+| Git rights | Agents run routine git themselves; every merge requires user approval, with the review gate where applicable. They also ask before tagging, rewriting pushed history, or deleting others' branches. |
 | Finished topic | PR → squash into `dev`. |
 | Release | Enough on `dev` → release PR `dev` → `main` (merge commit), tag `vX.Y.Z`. Version proposed by the agent, confirmed by you. |
 | Commits / versions | [Conventional Commits](https://www.conventionalcommits.org/), [SemVer](https://semver.org/). |
@@ -61,6 +63,7 @@ All rules live in `AGENTS.md` and `docs/`; tool files stay tiny so nothing drift
 | `docs/WIREFRAME.md` | Screens, flows, data model (ASCII is fine) |
 | `docs/GIT_WORKFLOW.md` | Branching, commits, versioning, releases |
 | `docs/AGENT_WORKFLOW.md` | Threads, worktrees, handoff, model roles, review gate |
+| `docs/WOW_ADDON.md` | Developer Options rules for World of Warcraft addon projects |
 | `docs/NEW_PROJECT.md`, `docs/ADOPT_EXISTING_REPO.md` | The two entry procedures |
 | `scripts/topic.sh` | `topic.sh feat my-thing [--worktree]`, `clean`, `list` |
 | `scripts/init.sh` | Local git setup: commit template, hooks that block direct commits to `main`/`dev` |

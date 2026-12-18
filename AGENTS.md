@@ -22,15 +22,32 @@ If unsure, ask one short question.
 1. `git status`, `git branch --show-current`, `git worktree list`. Never start on a dirty tree you did not create.
 2. Work out the **topic** of this thread (one sentence). See section 2.
 3. If you are not on that topic's branch, switch to it or create it (section 3). Never work on `main` or `dev`.
-4. Read `project.config.yaml` and skim `docs/` for anything that touches the topic.
+4. Read `project.config.yaml` and skim `docs/` for anything that touches the topic. Follow the normal or AFK workflow in section 2a.
 
 ## 2. One topic = one thread = one branch
 
 - A thread (chat) has exactly one topic. A topic has exactly one branch.
-- If the user starts talking about something else, **say so and offer to move it**:
-  > "That sounds like a new topic (`<short-name>`). Want me to open a new thread for it? I can create the branch/worktree and give you a handoff prompt to paste there."
-  Do not silently mix topics. If the user prefers to continue here, note the topic switch in the branch/PR notes.
+- A feature can cover multiple related parts; keep each active bug or change task focused without splitting related feature work arbitrarily.
+- If the user raises a different task, add it to the appropriate backlog item or create a new one; do not interrupt the active task or silently mix topics.
+  Use a separate thread and branch when the task is selected. Questions and explanations that do not change code are not new tasks.
 - Handoff: use the template in [docs/AGENT_WORKFLOW.md](docs/AGENT_WORKFLOW.md#handoff-template).
+
+## 2a. Normal and AFK work
+
+- **Normal:** work on one task at a time through user testing, definition of done and merge into `dev`. Queue new requests in the backlog.
+  When no development task is active, offer the user a clickable, keyboard-selectable menu of backlog items and an option to choose something else;
+  start the selected task. If the interface cannot provide such a menu, say so and ask for the selection in text instead.
+- **AFK:** only when the user explicitly enables it, take the next eligible tasks from the user's assigned scope in parallel, within the user's
+  AFK settings and until the configured limit is reached or the assigned backlog is exhausted. Use a separate topic branch and worktree for each.
+  Implement each through the first user-testing point, including initial agent testing, then leave it awaiting the user's return; do not merge while AFK.
+- **End of AFK:** stop starting new tasks, safely pause or finish in-flight work to a reportable state, and present each task's status, branch,
+  initial test results, blockers and user testing steps. The user chooses one task; work sequentially on it through their testing, fixes, the
+  review gate and user-approved merge before starting another. A blocked or rejected task requires the user's decision; do not silently switch tasks.
+- On request or occasionally, give a short backlog overview: tasks ready for user testing, 5–7 suggested next tasks, then the whole backlog
+  grouped by broad user-requested categories. Do not list every subtask unless asked; report status accurately and flag uncertainty.
+- AFK does not bypass the review gate, release confirmation, permissions or other safety rules. See
+  [docs/AGENT_WORKFLOW.md](docs/AGENT_WORKFLOW.md#normal-and-afk-work) for the procedure.
+- For a World of Warcraft addon project, also follow [docs/WOW_ADDON.md](docs/WOW_ADDON.md).
 
 ## 3. Branches (details: [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md))
 
@@ -45,9 +62,9 @@ If unsure, ask one short question.
 ## 4. What you may do with git
 
 You have permission to run git yourself. That includes: fetch, pull, create/switch branches, worktrees, stage, commit,
-push topic branches, open PRs, merge PRs into `dev` **after the review gate (section 5)**, delete merged topic branches/worktrees.
+push topic branches, open PRs, and delete merged topic branches/worktrees.
 
-**Ask first:** merge `dev` → `main` / create a release tag, rewrite already-pushed history, delete remote branches that are not yours-and-merged,
+**Ask first:** every merge (including into `dev` after the review gate), create a release tag, rewrite already-pushed history, delete remote branches that are not yours-and-merged,
 change branch protection or CI secrets.
 **Never:** force-push `main`/`dev`, commit secrets, move or delete a published tag, skip hooks (`--no-verify`) to get around a check.
 
@@ -68,6 +85,8 @@ Commits: [Conventional Commits](https://www.conventionalcommits.org/), small and
 - Tests added/updated and passing locally; CI green
 - Docs, `CHANGELOG.md` (`Unreleased`) and the wireframe updated where affected
 - Review gate passed (section 5)
+- User testing completed
+- User approved this merge
 - Branch is up to date with `dev`
 
 ## 7. Communication
@@ -90,6 +109,7 @@ Commits: [Conventional Commits](https://www.conventionalcommits.org/), small and
 | `docs/WIREFRAME.md` | Screens, flows, data model |
 | `docs/GIT_WORKFLOW.md` | Branching, commits, versioning, releases |
 | `docs/AGENT_WORKFLOW.md` | Threads, worktrees, handoff, models, review gate |
+| `docs/WOW_ADDON.md` | World of Warcraft addon Developer Options rules |
 | `docs/NEW_PROJECT.md` | Start a new project from this template |
 | `docs/ADOPT_EXISTING_REPO.md` | Convert an existing repo to this frame |
 | `scripts/topic.sh` | Create/clean topic branches and worktrees |

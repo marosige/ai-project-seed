@@ -6,11 +6,67 @@ How AI agents work in this repo: threads, branches, worktrees, handoff, model ro
 
 - A **thread** is one chat / agent session. Give it one topic. The topic maps to one branch (`feat/…`, `bug/…`).
 - The agent states the topic at the start ("Topic: `feat/user-login` – add email login") and checks it on every session start.
-- **Topic drift:** when the user raises something unrelated, the agent says so and offers to move it to a new thread:
-  creating the branch/worktree and producing a handoff prompt. The user decides; both answers are fine.
+- **Topic drift:** queue an unrelated request in the appropriate backlog item or a new one. Do not mix it into the active topic;
+  use a separate thread and branch when selected.
 - Small asides that do not change code (questions, explanations) do not need a new thread.
 
-### Handoff template
+## Normal and AFK work
+
+The backlog is the existing project task tracker (for example, issues or the feature list in `project.config.yaml`).
+Record new requests there, updating the matching item or creating an item with enough context to resume. Do not add a separate tracker
+when one already exists; if none exists, agree on a durable project-local backlog before work is queued.
+
+### Backlog overview
+
+On request or occasionally, give a short overview in this order:
+
+1. Tasks ready for user testing.
+2. 5–7 recommended next tasks, or fewer if fewer suitable tasks are known.
+3. The whole backlog grouped into broad categories based on what the user requested.
+
+Summarize categories without listing every subtask unless the user asks for detail. Report the actual known status and make uncertainty,
+missing information and blockers explicit; do not present incomplete work as ready for user testing. An overview does not select or start a task.
+
+### Normal mode
+
+1. Keep at most one bug or change task active. A feature may contain multiple related parts. Record new requests in the backlog instead of starting another task.
+2. When no development task is active, present the eligible backlog items in a clickable, keyboard-selectable single-choice menu,
+   including an option to choose something else. Use the interface's native selection tool where available. If it is unavailable,
+   explain that limitation and accept a text selection instead. Do not start a backlog item without the user's selection.
+3. Work on the selected topic through implementation, user testing, fixes, the definition of done and user-approved merge into `dev`.
+   Do not start another development task before that merge. If the task is blocked or the user rejects it, ask how to proceed
+   rather than silently switching.
+
+### AFK mode
+
+1. Start AFK only when the user explicitly enables it. Follow the user's AFK settings for scope, concurrency and stopping limits;
+   never exceed an explicitly specified limit. Select eligible tasks within the assigned scope in backlog priority order, respecting dependencies
+   and avoiding conflicting edits. Continue until the configured limit is reached or the assigned backlog has no eligible tasks remaining.
+2. Give each task its own topic branch and worktree. Implement it to the first user-testing point and run the relevant initial agent tests; record the exact results,
+   including failures or tests that could not run. Leave the branch and worktree available for the user to test on return.
+   Initial agent testing is not a substitute for user testing or the review gate. Do not merge AFK tasks while the user is away.
+3. If a task needs a user decision or cannot safely proceed, record the blocker and preserve its work. Other independent tasks may
+   continue within the AFK settings.
+
+For AFK work running on a Mac, automatically turn the display off while keeping the Mac awake, subject to available permissions.
+Once the assigned work has finished or stopped, release only the wake-prevention assertion created for that work so the Mac can sleep naturally.
+Never force the Mac to sleep or interfere with other applications' work or wake assertions. Report inability to apply this behavior.
+
+### End-of-AFK ritual
+
+When the user returns or ends AFK, stop dispatching new work. Safely finish or pause in-flight work and report incomplete or blocked
+tasks honestly; do not discard changes. Give an overview, then present tasks one at a time: purpose, branch/worktree, current status,
+initial test results, blockers and concrete steps for the user to test it. Offer the user a clickable, keyboard-selectable choice of task
+or something else, with the text fallback above. After selection, return to normal mode: the user tests that one task, and the agent addresses feedback and completes
+the review and obtains the user's approval for that merge before starting another. Leave all other branches waiting.
+Do not represent an untested task as done.
+
+### Repeated failed fixes
+
+After repeated unsuccessful attempts to fix the same issue, explain the attempts and ask the user how to proceed. If the user explicitly
+requested unattended work, continue within that authorization and its limits, record the failures, and report any unresolved blocker.
+
+## Handoff template
 
 The agent prints this, the user pastes it as the first message of the new thread:
 
@@ -55,14 +111,15 @@ Configured in `project.config.yaml → agent.models`. Other tools: use the equiv
 1. Everything committed, tests pass locally.
 2. Run the reviewer (Claude Code: `/review-branch`).
 3. Fix BLOCKERs and SHOULDs, commit, run it again until `VERDICT: APPROVE`.
-4. Paste the verdict in the PR description, then merge into `dev`.
+4. Paste the verdict in the PR description, obtain the user's approval for that merge, then merge into `dev`.
 
 ## Session start / end checklist
 
 Start: `git status`, current branch = topic branch?, worktree list, topic stated, `dev` fetched.
-End: committed and pushed, PR opened or updated, next step written in the PR, nothing left half-done in the working tree.
+Normal end: record the task's status and next step; complete the review and merge before starting another task.
+AFK pause/end: preserve each branch and worktree for user testing and report any incomplete work or blockers.
 
 ## Idea backlog (not decided yet)
 
-- A `docs/TOPICS.md` log of open topics (only if `git worktree list` + PR list stops being enough).
+- A `docs/TOPICS.md` log of open topics (only if the existing backlog and `git worktree list` + PR list stop being enough).
 - A scheduled stale-branch report.
