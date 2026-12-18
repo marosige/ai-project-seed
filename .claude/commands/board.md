@@ -1,11 +1,21 @@
 ---
-description: Short status of the dev work and the board (backlog: top few, rest on request)
+description: Status TLDR + clickable board; open a task for details and answer it
 argument-hint: [backlog | <search words>]
 ---
-Print a TLDR, no prose. Read `BOARD.md` and git state; do not change anything.
+**1. TLDR, no prose** (read `BOARD.md` and git state; change nothing yet)
+- **Work:** branch + mode (`git config ai.branchMode`), Together/AFK, clean/dirty tree, commits ahead of `origin/dev`, what is running now.
+- **Board:** counts per column, then one line each (`T-id title · type · group`) for In progress, Testing (+ how to test), Todo (numbered), `blocked: needs owner`.
+- **Backlog:** only the 3–5 most relevant (bugs and items tied to current work first), then `+N more`.
+- Argument `backlog`: whole Backlog, numbered. Any other argument: tasks matching those words.
 
-1. **Work:** branch + mode (`git config ai.branchMode`), Together/AFK, clean/dirty tree, commits ahead of `origin/dev`, what is running right now.
-2. **Board:** counts per column, then one line each (`T-id title · type · group`) for In progress, Testing (+ how to test), Todo (numbered), and anything `blocked: needs owner`.
-3. **Backlog:** only the 3–5 most relevant (bugs and items tied to current work first), then `+N more`.
-4. If the argument is `backlog`: print the whole Backlog, numbered. Any other argument: search the board for those words and print the matching tasks.
-5. End with one suggested next step (e.g. stale or duplicate tasks to prune).
+**2. Clickable list.** Call `AskUserQuestion` "Open a task?" with up to 4 options, one per task, label `T-id title`, description = column + one line.
+Order: needs-owner/Testing first, then Todo, then top Backlog. More than 4 tasks: add a `More…` option that shows the next 4. `Other` = type a task id or words.
+
+**3. Task detail** (after a click). Print the full task: description, acceptance, notes/history, test line, status, group. Say what is unclear or needs a decision, briefly.
+Then `AskUserQuestion` with:
+- `Back to board` (always first: re-print the TLDR and the clickable list)
+- `Answer / add note` (free text via `Other`; write it into **this task's** Notes or Acceptance, never as a new task)
+- `Move` (Backlog / Todo / Testing / Done: **Done only on the owner's say**)
+After an answer or a move: confirm in one line, then show the clickable list again.
+
+**4.** End with one suggested next step (e.g. stale or duplicate tasks to prune).

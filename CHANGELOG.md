@@ -7,7 +7,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/), versioning: [SemVer](ht
 ### Added
 - `BOARD.md` task board (Backlog, Todo, In progress, Testing, Done), feature request intake
 - Session menu: Dev only / Feature branches, Together / AFK, free text; `/session` and `/afk` commands
-- `/board` status command (work + board TLDR, short backlog)
+- `/board` status command: work + board TLDR, short backlog, clickable tasks with detail, answer and back-to-board
 - AFK mode with task selection and optional keep-awake (`scripts/keep-awake.sh`)
 - `docs/rules/`: per project type rules (web app/PWA, Mac app, Android + TV, WoW addon, input, controller, settings page)
 - `docs/DEPLOYMENT.md`: live (`main`) vs test (`dev`) versions, hosting and DNS checklist
