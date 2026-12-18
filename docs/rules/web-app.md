@@ -17,6 +17,6 @@ Current versions of Safari (macOS, iOS), Chrome, Edge, Firefox. Use feature dete
 
 ## PWA
 
-Manifest, icons, offline shell, install prompt. `TODO(owner)`: bring the existing PWA rules (BOARD T-001).
+Manifest, icons, offline shell, install prompt. `TODO(owner)`: bring the existing PWA rules.
 
 Input and settings: see `input.md`, `controller.md`, `settings-page.md`.

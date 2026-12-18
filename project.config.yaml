@@ -83,13 +83,14 @@ agent:
   may_install_dependencies: true
   may_run_commands: true
   may_use_git: true            # branch, commit, push topic branches, PR, merge into dev after review
-  must_ask_before: [release-or-tag, deleting-files, changing-license, adding-paid-services, force-push, rewriting-pushed-history]
+  must_ask_before: [merge, release-or-tag, deleting-files, changing-license, adding-paid-services, force-push, rewriting-pushed-history]
   definition_of_done:
     - Task acceptance met
     - Tests added and passing
     - Docs / wireframe / CHANGELOG updated
     - CI green
     - Review gate passed where required
+    - User testing completed
     - Owner said done
 
 communication:

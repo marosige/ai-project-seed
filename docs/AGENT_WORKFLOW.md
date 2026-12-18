@@ -18,6 +18,7 @@ Recommend **Dev only** while the project is young and the owner reviews everythi
 `/board` (any tool: ask "status"): TLDR of the current work and the board, always in the order Testing → In progress → Todo → Backlog. Backlog shows only the 3–5 most relevant tasks; `/board backlog` shows all, `/board <words>` searches.
 Tasks are a **clickable menu**: pick one → full detail and what is unclear → answer or add a note (goes into that task, no new task) or move it → **Back to board** at any point.
 Tools without clickable menus: numbered list, reply with the number.
+On request, an **overview** instead: tasks ready for testing, 5–7 recommended next tasks, then the backlog grouped into broad categories (no subtask lists unless asked). Report real status, flag uncertainty.
 
 ## Together mode (capture mode)
 
@@ -35,14 +36,21 @@ The owner is present but busy writing or speaking: tasks, test findings, complai
    `until I'm back` = Todo first, then Backlog by priority, stopping at anything blocked or needing a decision.
    Picked Backlog items move to Todo.
 3. **Keep awake:** ask `Keep the machine awake (display may turn off)?` Yes → `./scripts/keep-awake.sh start`. No → touch no power settings.
+   On a Mac, Yes also means `./scripts/keep-awake.sh display-off` (screen off, Mac stays awake). Release only the assertion this run created.
    Only stop what you started: `./scripts/keep-awake.sh stop` when the owner says "afk off", and when the run ends.
    A cloud session has no local machine; skip the question there.
-4. **Work** through the chosen tasks, group by group, commit per task (`Refs: T-xxx`). Do not stop to ask; park open questions on the task (`blocked: needs owner`) and go on with the next one.
+4. **Work** through the chosen tasks, never exceeding limits the owner set. Do not stop to ask; park open questions on the task (`blocked: needs owner`) and go on with the next one.
+   - **Dev only:** one after another on `dev`, commit per task (`Refs: T-xxx`).
+   - **Feature branches:** each task on its own branch **and worktree**, in parallel where independent (respect dependencies, avoid conflicting edits). Take each to the first testing point and record the initial agent test results exactly, failures and tests that could not run included. **Do not merge while AFK.**
 5. **Never, even AFK:** release, tag, merge into `main`, force-push, delete things, spend money.
-6. **End:** run the review gate (Dev only mode) or open the PRs (Feature branches), move finished tasks to **Testing** with a `Test:` line each, print a short return summary:
-   done, parked, how to test, what needs a decision.
+6. **End:** stop dispatching, safely finish or pause in-flight work (never discard changes), run the review gate (Dev only) or leave the branches waiting (Feature branches), move finished tasks to **Testing** with a `Test:` line each.
+   **End-of-AFK ritual:** short overview, then per task: purpose, branch/worktree, status, initial test results, blockers, concrete test steps. The owner picks **one** task (clickable menu, text fallback): test, fix, review gate, owner-approved merge, then the next. A blocked or rejected task needs the owner's decision; never switch silently. Never call an untested task done.
 
 `afk off` (owner back) → stop keep-awake if started, switch to Together.
+
+## Repeated failed fixes
+
+After repeated unsuccessful attempts at the same issue, explain what was tried and ask how to proceed. Unattended runs: record the failures on the task, park it, report the blocker.
 
 ## Feature request intake
 
@@ -95,7 +103,7 @@ First step: Read AGENTS.md, then <concrete next action>
 ## Review gate procedure
 
 1. Everything committed, tests pass. 2. Run the reviewer (`/review-branch`). 3. Fix BLOCKERs/SHOULDs, re-run until `VERDICT: APPROVE`.
-4. Feature branches: paste the verdict in the PR, merge into `dev`. Dev only: note it in the board's run summary.
+4. Feature branches: paste the verdict in the PR, get the owner's approval, merge into `dev`. Dev only: note it in the board's run summary.
 
 ## Session end
 

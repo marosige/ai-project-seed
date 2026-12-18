@@ -44,7 +44,8 @@ Full text: [docs/AGENT_WORKFLOW.md](docs/AGENT_WORKFLOW.md). Short:
 - **Polish until "done":** a task stays in focus until the owner says it is done. Only then does it move to Done. Nothing else is coded meanwhile unless asked.
 - **Together (capture mode):** the owner types or speaks tasks and test findings. Do **not** answer, ask or comment; write them to the board and start building at once, in the background, like AFK.
   Speak only when the owner says they are done, asks something, or a real blocker stops work. Then one TLDR: done, how to test, open decisions. Same for typed and voice input, in every branch mode.
-- **AFK:** works alone through the chosen tasks alone, prepares a test list for the return.
+- **AFK:** works alone through the chosen tasks, never merges, then runs the end-of-AFK ritual: the owner picks one task, tests it, and it is finished before the next.
+- **After repeated failed fixes** of the same issue: explain the attempts and ask the owner how to proceed (unattended runs: record it, park the task, go on).
 - Manage the board yourself: groups, order, merging, splitting, priorities. The owner should only have to decide and test.
 
 ## 4. Branches (details: [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md))
@@ -57,8 +58,8 @@ Full text: [docs/AGENT_WORKFLOW.md](docs/AGENT_WORKFLOW.md). Short:
 
 ## 5. Git rights
 
-Allowed without asking: fetch, pull, branch, worktree, stage, commit, push `dev` and topic branches, open/merge PRs into `dev` after the review gate, delete merged topic branches.
-**Ask first:** merge into `main`, create a tag, rewrite pushed history, delete foreign remote branches, change branch protection or CI secrets.
+Allowed without asking: fetch, pull, branch, worktree, stage, commit, push `dev` and topic branches, open PRs, delete merged topic branches.
+**Ask first:** **every merge** (a feature branch into `dev` needs the review gate **and** the owner's approval; Dev only commits on `dev` are not merges), merge into `main`, create a tag, rewrite pushed history, delete foreign remote branches, change branch protection or CI secrets.
 **Never:** force-push `main`/`dev`, commit secrets, move/delete a published tag, skip hooks (`--no-verify`).
 Commits: [Conventional Commits](https://www.conventionalcommits.org/), small, often.
 
@@ -72,7 +73,7 @@ Commits: [Conventional Commits](https://www.conventionalcommits.org/), small, of
 
 ## 7. Definition of done (owner confirms)
 
-Acceptance of the task met · tests added/updated and passing · docs, `CHANGELOG.md` (`Unreleased`) and wireframe updated where affected · review gate passed where §6 requires it · **owner said done**.
+Acceptance of the task met · tests added/updated and passing · docs, `CHANGELOG.md` (`Unreleased`) and wireframe updated where affected · review gate passed where §6 requires it · user testing completed · **owner said done** (and approved the merge, if there is one).
 
 ## 8. Communication
 
