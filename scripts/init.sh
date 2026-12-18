@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# One-time local setup: commit template, Conventional Commits check, and a guard against committing on main/dev.
+# One-time local setup: commit template, Conventional Commits check, and a guard against committing on main (and on dev outside Dev only mode).
 set -e
 cd "$(git rev-parse --show-toplevel)"
 
@@ -21,11 +21,14 @@ HOOK
 
 cat > "$hooks/pre-commit" <<'HOOK'
 #!/usr/bin/env sh
-# No direct commits on main/dev. Bootstrap/merge commits: ALLOW_PROTECTED=1 git commit ...
+# main: never. dev: only in Dev only mode (git config ai.branchMode dev-only).
+# Bootstrap/merge commits: ALLOW_PROTECTED=1 git commit ...
 [ "$ALLOW_PROTECTED" = "1" ] && exit 0
 br=$(git symbolic-ref --short -q HEAD)
+mode=$(git config --get ai.branchMode || true)
 case "$br" in
-  main|dev) echo "✗ Don't commit on '$br'. Start a topic: ./scripts/topic.sh feat <short-name>  (override: ALLOW_PROTECTED=1)"; exit 1 ;;
+  main) echo "✗ Don't commit on 'main'. Release via PR from dev  (override: ALLOW_PROTECTED=1)"; exit 1 ;;
+  dev) [ "$mode" = "dev-only" ] || { echo "✗ 'dev' is for Dev only mode: git config ai.branchMode dev-only. Otherwise start a topic: ./scripts/topic.sh feat <short-name>"; exit 1; } ;;
 esac
 HOOK
 chmod +x "$hooks/commit-msg" "$hooks/pre-commit"

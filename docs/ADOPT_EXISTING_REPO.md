@@ -16,7 +16,7 @@ Goal: make an existing project work like this frame without breaking it. Mode AD
 
 A short table: *what the frame wants* | *what the repo has* | *action* (add / merge / keep / skip) | *risk*.
 Decide explicitly:
-- Branching: add `dev` from the current default branch? If the repo already uses another model (gitflow, `master`, release branches), adapt the names in `docs/GIT_WORKFLOW.md` instead of forcing a rename, and say so.
+- Branching: add `dev` from the current default branch (free integration branch, see GIT_WORKFLOW)? If the repo already uses another model (gitflow, `master`, release branches), adapt the names in `docs/GIT_WORKFLOW.md` instead of forcing a rename, and say so.
 - **Version number: ask, but propose.** Work out the current version (latest tag, manifest, changelog) and suggest the next one with a reason, e.g.
   "Latest tag is `v1.4.2`; adopting the frame changes no behaviour, so I suggest `v1.4.3` (or no release until the next feature). Which one?"
   No tags and no manifest version → suggest `0.1.0`. Continue the existing scheme unless the user wants to change it. The user decides; never tag on your own.
@@ -27,7 +27,7 @@ Decide explicitly:
 1. `AGENTS.md` (adapted: real commands for build/test/lint, real map of the repo), `CLAUDE.md` (`@AGENTS.md`), and the other tool pointer files.
 2. `project.config.yaml` **describing what already exists** (name, type, stack, existing features as `done`, planned ones as `todo`), plus `template:` origin.
 3. `docs/GIT_WORKFLOW.md`, `docs/AGENT_WORKFLOW.md` (tailored), `docs/WIREFRAME.md` (only if the project has a UI/flows worth sketching; reverse-engineer from the code).
-4. `scripts/topic.sh`, `scripts/init.sh`, `.claude/` (settings, reviewer, commands), `.github/` templates and CI (extend existing workflows, do not replace them).
+4. `BOARD.md` (seed it with known open work), the matching `docs/rules/` files, `scripts/` (`topic.sh`, `init.sh`, `keep-awake.sh`), `.claude/` (settings, reviewer, commands), `.github/` templates and CI (extend existing workflows, do not replace them).
 5. `CHANGELOG.md` and `VERSION` if missing (seed the changelog from the tags/log in a few lines).
 6. Fix the Definition of done to the project's real checks.
 

@@ -3,14 +3,14 @@
 ## Topic
 <type>/<short-name> – what and why
 
-## Linked feature / issue
-F-xxx / Closes #
+## Board tasks
+T-xxx (BOARD.md) / Closes #
 
 ## Review gate
 Reviewer verdict (paste): `VERDICT: APPROVE`
 
 ## Checklist
-- [ ] Acceptance criteria met
+- [ ] Task acceptance met, board updated
 - [ ] Tests added/updated and passing
 - [ ] Docs / wireframe / CHANGELOG (Unreleased) updated
 - [ ] Branch up to date with `dev`

@@ -4,8 +4,17 @@ Format: [Keep a Changelog](https://keepachangelog.com/), versioning: [SemVer](ht
 
 ## [Unreleased]
 
+### Added
+- `BOARD.md` task board (Backlog, Todo, In progress, Testing, Done), feature request intake
+- Session menu: Dev only / Feature branches, Together / AFK, free text; `/session` and `/afk` commands
+- AFK mode with task selection and optional keep-awake (`scripts/keep-awake.sh`)
+- `docs/rules/`: per project type rules (web app/PWA, Mac app, Android + TV, WoW addon, input, controller, settings page)
+
 ### Changed
-- Language rules: chat in the user's language with technical terms kept as is; commits, branches, PRs and docs always English
+- Language rules: chat in the user's language; everything in the repo English (files, code, commits, docs)
+- `main` = serious versions, tags optional; `dev` is free; release needs no open Todo
+- Commit hook allows `dev` in Dev only mode (`git config ai.branchMode dev-only`)
+- READMEs and workflow docs shortened
 
 ## [0.1.0] - 2026-12-09
 

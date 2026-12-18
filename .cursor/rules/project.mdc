@@ -4,4 +4,4 @@ alwaysApply: true
 ---
 
 Follow `AGENTS.md` in the repository root. It is the base for every agent in this repo.
-Also see `docs/GIT_WORKFLOW.md` and `docs/AGENT_WORKFLOW.md`.
+Also see `docs/GIT_WORKFLOW.md`, `docs/AGENT_WORKFLOW.md`, `docs/rules/` and `BOARD.md`.

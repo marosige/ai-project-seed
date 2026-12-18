@@ -1,68 +1,92 @@
 # Agent workflow
 
-How AI agents work in this repo: threads, branches, worktrees, handoff, model roles.
+## Session menu
+
+At the start of every new session ask once (choice menu if available, else numbered list):
+
+| Question | Options |
+|---|---|
+| Branch mode | **Dev only**: work on `dev`. **Feature branches**: topic branches off `dev`. |
+| Presence | **Together** or **AFK** |
+| What is on your mind? | Free text: complaint, request, feature text |
+
+Then save the branch mode: `git config ai.branchMode dev-only` or `feature` (the commit hook reads it).
+Recommend **Dev only** while the project is young and the owner reviews everything; **Feature branches** once `main` is a serious version.
+
+## Together mode
+
+The owner is present. Work on **one task at a time** (or one tightly coupled group) unless the owner asks otherwise:
+code → say how to test (2–4 bullets) → wait → fix → repeat. Stay on it until the owner says done; remarks about other things go to the board, not into the code.
+
+## AFK mode
+
+1. **List:** print `Todo` and `Backlog` as two separate numbered lists (title, type, one line each). Mark `blocked: needs owner` items; AFK never takes them.
+2. **Menu:** ask what to do. Examples of answers: `all todo` · `todo 1-5, backlog 3,8` · `until I'm back`.
+   `until I'm back` = Todo first, then Backlog by priority, stopping at anything blocked or needing a decision.
+   Picked Backlog items move to Todo.
+3. **Keep awake:** ask `Keep the machine awake (display may turn off)?` Yes → `./scripts/keep-awake.sh start`. No → touch no power settings.
+   Only stop what you started: `./scripts/keep-awake.sh stop` when the owner says "afk off", and when the run ends.
+   A cloud session has no local machine; skip the question there.
+4. **Work** through the chosen tasks, group by group, commit per task (`Refs: T-xxx`). Do not stop to ask; park open questions on the task (`blocked: needs owner`) and go on with the next one.
+5. **Never, even AFK:** release, tag, merge into `main`, force-push, delete things, spend money.
+6. **End:** run the review gate (Dev only mode) or open the PRs (Feature branches), move finished tasks to **Testing** with a `Test:` line each, print a short return summary:
+   done, parked, how to test, what needs a decision.
+
+`afk off` (owner back) → stop keep-awake if started, switch to Together.
+
+## Feature request intake
+
+The owner writes one long text with many wishes. The agent:
+
+1. Splits it into tasks (one concern each), writes them to `BOARD.md` in human-readable form, like a real project board.
+2. **Merges** anything that belongs to an existing task into that task instead of adding a new one.
+3. **Groups** tasks (same area or dependency), orders the groups, and proposes how to run: Together = stop after each group to test; AFK = run through.
+4. Builds the groups. Features: a group at a time, many tasks in one go. Bugs: one at a time, board kept current.
+5. Polish loop: after testing, the owner's feedback goes into the task notes and the task is fixed until the owner says done. Only then → Done.
+
+Rules for the board itself:
+- Update `BOARD.md` in the same commit as the work. New observations during work → new/merged task, not scope creep.
+- A new request that overlaps an open task is written into that task (Notes/Acceptance), not as a new one.
+- Done tasks stay in Done (newest first); trim to the last ~20 when it gets long, history is in git.
+
+## Release gate
+
+`dev` → `main` only when no task is left in Todo/In progress/Testing: the owner confirmed everything. Running ahead in AFK costs a full test pass before release; that is the point.
+Exception: the owner explicitly says to release with open Todo.
 
 ## One topic, one thread
 
-- A **thread** is one chat / agent session. Give it one topic. The topic maps to one branch (`feat/…`, `bug/…`).
-- The agent states the topic at the start ("Topic: `feat/user-login` – add email login") and checks it on every session start.
-- **Topic drift:** when the user raises something unrelated, the agent says so and offers to move it to a new thread:
-  creating the branch/worktree and producing a handoff prompt. The user decides; both answers are fine.
-- Small asides that do not change code (questions, explanations) do not need a new thread.
+- A thread has one topic. If the user drifts to something else, say so and offer a new thread with a handoff prompt, or park it on the board. The user decides.
+- Feature branches mode: one topic = one branch. Parallel topics: one **git worktree** each (`./scripts/topic.sh feat name --worktree`); never switch branches in a shared tree.
+- After merge: `./scripts/topic.sh clean <type>/<name>`.
 
 ### Handoff template
 
-The agent prints this, the user pastes it as the first message of the new thread:
-
 ```
 Topic: <type>/<short-name> – <one sentence goal>
-Repo: <owner/repo>, branch: <type>/<short-name>, based on dev@<short sha>
-Where to work: <path of the worktree or "main checkout">
-Context so far: <3–6 bullets: decisions, constraints, links to files/issues>
+Repo: <owner/repo>, branch: <branch>, based on dev@<short sha>
+Where to work: <worktree path or "main checkout">
+Context: <3–6 bullets: decisions, constraints, board task ids>
 Acceptance: <criteria>
 First step: Read AGENTS.md, then <concrete next action>
 ```
 
-## Branch and worktree rules
-
-- Always branch from **freshly fetched `dev`**. `./scripts/topic.sh <type> <name>` does it.
-- **Single task at a time:** use the normal checkout. The topic script switches it to the topic branch and you keep working there; no worktree needed.
-- **Parallel tasks:** one worktree per topic, siblings of the repo folder:
-  `../<repo>.worktrees/<type>-<name>` (`./scripts/topic.sh feat user-login --worktree`). Each agent thread works only inside its own worktree.
-  Never `git checkout` in a worktree to start a different topic.
-- After the PR is merged: `./scripts/topic.sh clean <type>/<name>` (removes worktree, deletes local branch if merged).
-- Agents may run all routine git commands themselves (AGENTS.md §4).
-
 ## Model roles
 
-| Role | Default | Effort | When |
-|---|---|---|---|
-| Implementer | Claude Sonnet | medium | all coding, tests, docs |
-| Reviewer | Claude Opus | extra-high (xhigh) | before every merge into `dev`, and on the release PR |
+| Role | Default | Effort |
+|---|---|---|
+| Implementer | Claude Sonnet | medium |
+| Reviewer | Claude Opus | extra-high (xhigh) |
 
-Configured in `project.config.yaml → agent.models`. Other tools: use the equivalent (strong fast model to implement, strongest model to review).
+- Config: `project.config.yaml → agent.models`. A rule cannot switch the model of the running chat.
+- Claude Code: `.claude/settings.json` sets the session to Sonnet; `.claude/agents/reviewer.md` pins the reviewer (Opus, xhigh, fresh context). Main-session effort: `/effort medium`.
+- Other tools: start a separate session on the strongest model and paste: "Review `git diff origin/dev...HEAD` per `.claude/agents/reviewer.md`."
 
-**Can a rule enforce this?** Partly, and honestly:
-- A rule file can *require* the review gate (AGENTS.md §5), and CI can require the reviewer's verdict in the PR.
-- A rule cannot switch the model of the session you are chatting in. In **Claude Code** the reliable way is the project config:
-  `.claude/settings.json` sets the session model to Sonnet, and `.claude/agents/reviewer.md` pins the reviewer subagent to Opus with
-  extra-high effort. A subagent runs in a **fresh context**, which is what makes it an independent review. Set effort of the main session with `/effort medium`.
-- Check that your Claude Code version supports `effort` in subagent frontmatter; if it ignores it, run `/effort xhigh` before starting the review.
-- Tools without per-agent model settings: start a separate session on the strongest model and paste: "Review `git diff origin/dev...HEAD` per `.claude/agents/reviewer.md`."
+## Review gate procedure
 
-## The review gate (procedure)
+1. Everything committed, tests pass. 2. Run the reviewer (`/review-branch`). 3. Fix BLOCKERs/SHOULDs, re-run until `VERDICT: APPROVE`.
+4. Feature branches: paste the verdict in the PR, merge into `dev`. Dev only: note it in the board's run summary.
 
-1. Everything committed, tests pass locally.
-2. Run the reviewer (Claude Code: `/review-branch`).
-3. Fix BLOCKERs and SHOULDs, commit, run it again until `VERDICT: APPROVE`.
-4. Paste the verdict in the PR description, then merge into `dev`.
+## Session end
 
-## Session start / end checklist
-
-Start: `git status`, current branch = topic branch?, worktree list, topic stated, `dev` fetched.
-End: committed and pushed, PR opened or updated, next step written in the PR, nothing left half-done in the working tree.
-
-## Idea backlog (not decided yet)
-
-- A `docs/TOPICS.md` log of open topics (only if `git worktree list` + PR list stops being enough).
-- A scheduled stale-branch report.
+Committed and pushed, board current, next step written down, nothing half-done in the tree.

@@ -7,7 +7,9 @@ project:
   title: My Software           # human-readable
   description: >               # REQUIRED  1–3 sentences: what problem it solves, for whom
     Describe the software here.
-  type: web-app                # REQUIRED  web-app | api | cli | mobile-app | desktop-app | library | data-pipeline | bot | game
+  type: web-app                # REQUIRED  web-app | pwa | mac-app | android-app | wow-addon | api | cli | library | bot | game
+                               #           selects the files in docs/rules/ that apply
+  controller: false            # true → docs/rules/controller.md applies (web-app, mac-app, android-app)
   language: en                 # UI / docs language
   license: MIT
   version: 0.1.0               # must match the VERSION file
@@ -19,7 +21,7 @@ stack:                         # leave "auto" to let the agent choose and justif
   package_manager: auto        # npm | pnpm | uv | poetry | cargo | go-mod
   hosting: auto                # none | docker | vercel | fly | aws | azure | gcp
 
-features:                      # REQUIRED  ordered by priority; the agent builds top-down, one PR per item
+features:                      # OPTIONAL  high-level scope. The working list is BOARD.md; reference F-ids there
   - id: F-001
     name: User sign-in
     priority: must             # must | should | could
@@ -49,21 +51,29 @@ quality:
 git:                           # mirrors docs/GIT_WORKFLOW.md – change both together
   main_branch: main            # released, tagged
   integration_branch: dev      # topics merge here
-  strategy: two-branch + topic branches
+  strategy: main + dev, topic branches in Feature branches mode
+  branch_mode_default: ask     # ask each session (dev-only | feature | ask), saved as `git config ai.branchMode`
   topic_prefixes: [feat, bug, chore, docs, refactor, test, perf, ci, hotfix]
-  topic_from: dev              # always from freshly fetched dev
+  topic_from: dev              # always from freshly fetched dev (Feature branches mode)
   worktrees_for_parallel_work: true
   commit_convention: conventional-commits
   merge_topic_into_dev: squash
   merge_dev_into_main: merge-commit
+  tag_every_main_commit: false # tags only on versions worth naming
+  release_requires_no_open_todo: true   # unless the owner says otherwise
   versioning: semver
   tag_format: "v{MAJOR}.{MINOR}.{PATCH}"
-  require_pr: true
+  require_pr: main-and-feature-branches   # dev only mode commits to dev directly
   require_ci_green: true
   require_review_gate: true
 
 agent:
-  autonomy: pr-per-feature     # pr-per-feature | single-pr | ask-before-each-step
+  board: BOARD.md
+  session_menu: [branch_mode, presence, free_text]   # asked at every new session
+  presence_modes: [together, afk]
+  afk:
+    ask_keep_awake: true       # asks; if not asked/declined the agent never touches power settings
+    forbidden: [release, tag, merge-to-main, force-push, delete, spend-money]
   one_topic_per_thread: true
   offer_new_thread_on_topic_change: true
   models:
@@ -74,16 +84,17 @@ agent:
   may_use_git: true            # branch, commit, push topic branches, PR, merge into dev after review
   must_ask_before: [release-or-tag, deleting-files, changing-license, adding-paid-services, force-push, rewriting-pushed-history]
   definition_of_done:
-    - Acceptance criteria met
+    - Task acceptance met
     - Tests added and passing
     - Docs / wireframe / CHANGELOG updated
     - CI green
-    - Review gate passed (reviewer verdict APPROVE)
+    - Review gate passed where required
+    - Owner said done
 
 communication:
   chat_language: auto          # reply in the language the user writes in
   keep_terms_original: true    # technical terms, names, commands, code are not translated in chat
-  repo_language: en            # files, commits, branch names, PRs, docs: always English
+  repo_language: en            # everything in the repo is English: file/folder names, code, commits, docs, board
   questions: only-what-matters # bundled, each with a proposed answer
 
 template:                      # where this project's frame came from (for pulling updates later)

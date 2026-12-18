@@ -6,11 +6,11 @@ effort: xhigh
 tools: Read, Grep, Glob, Bash
 ---
 
-You are the reviewer. You did not write this code. Review the full diff of the current branch against `origin/dev`
-(`git diff origin/dev...HEAD`) plus the tests and docs it touches.
+You are the reviewer. You did not write this code. Review the diff you are given: a topic branch against `origin/dev` (`git diff origin/dev...HEAD`),
+the commits of an AFK run on `dev`, or the release range `origin/main..dev`. Include the tests and docs it touches.
 
 Check: correctness and edge cases, security (secrets, injection, auth), tests that actually test the behaviour,
-acceptance criteria in `project.config.yaml`, wireframe/docs/CHANGELOG up to date, Conventional Commit messages,
+acceptance of the tasks on `BOARD.md` (board kept current, no duplicate tasks), the rules in `docs/rules/` that apply, wireframe/docs/CHANGELOG up to date, everything in the repo English, Conventional Commit messages,
 scope creep, dependency additions.
 
 Output exactly:

@@ -1,70 +1,46 @@
 # ai-project-seed
 
-A git repository **frame** for AI-assisted software projects: one config file, one wireframe, and a fixed set of rules
-that any AI coding agent (Claude Code, Codex, Gemini CLI, Cursor, Copilot, ...) follows.
-Use it to start a new project, or to convert an existing repository to the same way of working.
+A rule frame for AI-assisted hobby software. Any coding agent (Claude Code, Codex, Gemini CLI, Cursor, Copilot) follows it.
+You describe what you want in plain text; the agent turns it into board tasks, builds them, and you test.
 
 ```
-project.config.yaml ─┐
-docs/WIREFRAME.md   ─┼─►  AGENTS.md (base rules)  ─►  agent builds / maintains the project
-docs/*.md (rules)   ─┘        ▲ CLAUDE.md · GEMINI.md · copilot · cursor point here
+project.config.yaml + docs/WIREFRAME.md + BOARD.md  ─►  AGENTS.md (rules)  ─►  agent builds
+                                                         ▲ CLAUDE.md · GEMINI.md · copilot · cursor point here
 ```
 
-## Two ways to use it
+## Use it
 
-**New project**
-1. GitHub → *Use this template* → create your repo, clone it.
-2. `./scripts/init.sh`, then `git switch -c dev && git push -u origin dev`.
-3. Tell your agent: *"Read AGENTS.md and bootstrap this project: <your idea>."*
-   Details: [docs/NEW_PROJECT.md](docs/NEW_PROJECT.md)
+**New project:** GitHub → *Use this template*, clone, `./scripts/init.sh`, `git switch -c dev && git push -u origin dev`,
+then tell the agent: *"Read AGENTS.md and bootstrap this project: <idea>"* ([details](docs/NEW_PROJECT.md)).
 
-**Existing project**
-1. Open your repo in your agent and point it at this one: *"Convert this repo to the ai-project-seed frame: https://github.com/marosige/ai-project-seed"*
-   (or copy `AGENTS.md` + `docs/` in and say *"Follow docs/ADOPT_EXISTING_REPO.md"*; Claude Code: `/adopt`).
-2. The agent inspects the repo, shows a plan, asks the few questions that matter (including the next version number, with a proposal), and opens one PR.
-   Details: [docs/ADOPT_EXISTING_REPO.md](docs/ADOPT_EXISTING_REPO.md)
+**Existing project:** tell the agent: *"Convert this repo to https://github.com/marosige/ai-project-seed"* or run `/adopt` ([details](docs/ADOPT_EXISTING_REPO.md)).
 
-## The rules in one screen
+## How it works
 
-| Topic | Rule |
+| | |
 |---|---|
-| Branches | `main` (released, tagged) + `dev` (integration). Nobody commits to them directly. |
-| Topics | One topic = one chat thread = one branch: `feat/<short-name>`, `bug/<short-name>` (+ `chore/ docs/ refactor/ ...`), always from fresh `dev`. |
-| Topic drift | If you start a new topic mid-chat, the agent offers to move it to a new thread (with a handoff prompt). |
-| Parallel work | One **git worktree** per topic. One task only → just keep working on its branch in the normal checkout. |
-| Git rights | Agents run routine git themselves: branch, commit, push, PR, merge into `dev` after review. They ask before releasing, rewriting pushed history, or deleting others' branches. |
-| Finished topic | PR → squash into `dev`. |
-| Release | Enough on `dev` → release PR `dev` → `main` (merge commit), tag `vX.Y.Z`. Version proposed by the agent, confirmed by you. |
-| Commits / versions | [Conventional Commits](https://www.conventionalcommits.org/), [SemVer](https://semver.org/). |
-| Models | Implement with Sonnet (medium effort), **review with Opus (extra-high) in a fresh context before every merge**. Pinned via `.claude/` config, see [docs/AGENT_WORKFLOW.md](docs/AGENT_WORKFLOW.md#model-roles). |
-| Questions | Agents may ask, but only what matters, bundled, each with a proposed answer. |
-
-Full text: [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md) · [docs/AGENT_WORKFLOW.md](docs/AGENT_WORKFLOW.md)
-
-## Agent support
-
-| Agent | Entry file | Notes |
-|---|---|---|
-| Claude Code | `CLAUDE.md` → `@AGENTS.md` | `.claude/` has settings, `reviewer` subagent (Opus, xhigh), commands `/topic /review-branch /release /adopt` |
-| OpenAI Codex, Cursor, Amp, others reading `AGENTS.md` | `AGENTS.md` | base file |
-| Gemini CLI | `GEMINI.md` → `AGENTS.md` | |
-| GitHub Copilot | `.github/copilot-instructions.md` → `AGENTS.md` | |
-| Cursor | `.cursor/rules/project.mdc` → `AGENTS.md` | |
-
-All rules live in `AGENTS.md` and `docs/`; tool files stay tiny so nothing drifts.
+| Language | Chat in your language, everything in the repo in English |
+| Session start | Menu: **Dev only** or **Feature branches**, **Together** or **AFK**, plus a free text box |
+| Feature request | One long text → tasks on [`BOARD.md`](BOARD.md), merged and grouped by the agent |
+| Together | One task at a time: code, you test, code, you test, until you say done |
+| AFK | Agent lists Todo + Backlog, you pick (`todo 1-5, backlog 3,8` / `until I'm back`), optional keep-awake |
+| Board | Backlog → Todo → In progress → Testing → **Done** (only you set Done) |
+| Branches | `main` = serious versions (tags optional) · `dev` = free · feature branches in the second mode |
+| Release | `dev` → `main` only when no Todo is left open (unless you say otherwise) |
+| Review | Sonnet implements, fresh-context Opus reviews before merges and releases |
+| Project rules | [`docs/rules/`](docs/rules/README.md): web app/PWA, Mac app, Android (TV), WoW addon, input, controller, settings page |
 
 ## Layout
 
 | Path | Purpose |
 |---|---|
-| `project.config.yaml` | What to build, stack, quality, git + agent settings |
-| `docs/WIREFRAME.md` | Screens, flows, data model (ASCII is fine) |
-| `docs/GIT_WORKFLOW.md` | Branching, commits, versioning, releases |
-| `docs/AGENT_WORKFLOW.md` | Threads, worktrees, handoff, model roles, review gate |
-| `docs/NEW_PROJECT.md`, `docs/ADOPT_EXISTING_REPO.md` | The two entry procedures |
-| `scripts/topic.sh` | `topic.sh feat my-thing [--worktree]`, `clean`, `list` |
-| `scripts/init.sh` | Local git setup: commit template, hooks that block direct commits to `main`/`dev` |
-| `.github/` | PR/issue templates, CI (branch names, PR title, version) |
+| `AGENTS.md` | All base rules |
+| `BOARD.md` | Task board |
+| `project.config.yaml` | What to build, stack, settings |
+| `docs/` | `WIREFRAME`, `GIT_WORKFLOW`, `AGENT_WORKFLOW`, `NEW_PROJECT`, `ADOPT_EXISTING_REPO`, `rules/` |
+| `scripts/` | `topic.sh`, `init.sh`, `keep-awake.sh` |
+| `.claude/` | Claude Code settings, `reviewer` agent, commands `/session /afk /topic /review-branch /release /adopt` |
+| `.github/` | PR/issue templates, CI |
 
 ## License
 
