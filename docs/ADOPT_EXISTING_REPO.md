@@ -40,7 +40,7 @@ Frame files (smallest set that works): `AGENTS.md` (real build/test/lint command
 ### Mark migrated changes (do not pretend it was always like this)
 
 - Every migration commit: type `refactor`/`chore`/`docs`, summary mentions `migrate`, footer `Migration: <template.repo from project.config.yaml>`.
-  Example: `refactor(shop): migrate names to English` + `Migration: marosige/ai-project-seed`.
+  Example: `refactor(shop): migrate names to English` + `Migration: marosige/ai-software-seed`.
 - Where it helps a reader, a short code comment: `// migrated to <template.repo>: <why in 5 words>`. Not everywhere; only where the old shape would confuse (renamed concept, moved file, translated identifier).
 - The repo link lets anyone see what the frame is and why the commit exists.
 

@@ -21,7 +21,7 @@ For the agent (mode NEW):
 ## Pulling template updates later
 
 ```
-git remote add seed https://github.com/marosige/ai-project-seed.git   # once
+git remote add seed https://github.com/marosige/ai-software-seed.git   # once
 git fetch seed
 git diff <template.version>..seed/main -- AGENTS.md docs/ scripts/ .claude/ .github/
 ```

@@ -1,4 +1,4 @@
-# ai-project-seed
+# ai-software-seed
 
 A rule frame for AI-assisted hobby software. Any coding agent (Claude Code, Codex, Gemini CLI, Cursor, Copilot) follows it.
 You describe what you want in plain text; the agent turns it into board tasks, builds them, and you test.
@@ -13,7 +13,7 @@ project.config.yaml + docs/WIREFRAME.md + BOARD.md  ─►  AGENTS.md (rules)  �
 **New project:** GitHub → *Use this template*, clone, `./scripts/init.sh`, `git switch -c dev && git push -u origin dev`,
 then tell the agent: *"Read AGENTS.md and bootstrap this project: <idea>"* ([details](docs/NEW_PROJECT.md)).
 
-**Existing (or empty) project:** tell the agent: *"Migrate this repo to https://github.com/marosige/ai-project-seed"* or run `/adopt`. You pick the scope: frame from now on, frame + convert the past, or preview only. Migrated changes are marked in commits ([details](docs/ADOPT_EXISTING_REPO.md)).
+**Existing (or empty) project:** tell the agent: *"Migrate this repo to https://github.com/marosige/ai-software-seed"* or run `/adopt`. You pick the scope: frame from now on, frame + convert the past, or preview only. Migrated changes are marked in commits ([details](docs/ADOPT_EXISTING_REPO.md)).
 
 ## How it works
 

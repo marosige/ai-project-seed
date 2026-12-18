@@ -100,5 +100,5 @@ communication:
   questions: only-what-matters # bundled, each with a proposed answer
 
 template:                      # where this project's frame came from (for pulling updates later)
-  repo: marosige/ai-project-seed
+  repo: marosige/ai-software-seed
   version: 0.1.0
