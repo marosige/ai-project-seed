@@ -13,6 +13,10 @@ At the start of every new session ask once (choice menu if available, else numbe
 Then save the branch mode: `git config ai.branchMode dev-only` or `feature` (the commit hook reads it).
 Recommend **Dev only** while the project is young and the owner reviews everything; **Feature branches** once `main` is a serious version.
 
+## Status
+
+`/board` (any tool: ask "status"): short TLDR of the current work and the board. Backlog shows only the 3–5 most relevant tasks; `/board backlog` shows all, `/board <words>` searches.
+
 ## Together mode
 
 The owner is present. Work on **one task at a time** (or one tightly coupled group) unless the owner asks otherwise:

@@ -39,7 +39,7 @@ then tell the agent: *"Read AGENTS.md and bootstrap this project: <idea>"* ([det
 | `project.config.yaml` | What to build, stack, settings |
 | `docs/` | `WIREFRAME`, `GIT_WORKFLOW`, `AGENT_WORKFLOW`, `NEW_PROJECT`, `ADOPT_EXISTING_REPO`, `rules/` |
 | `scripts/` | `topic.sh`, `init.sh`, `keep-awake.sh` |
-| `.claude/` | Claude Code settings, `reviewer` agent, commands `/session /afk /topic /review-branch /release /adopt` |
+| `.claude/` | Claude Code settings, `reviewer` agent, commands `/session /afk /board /topic /review-branch /release /adopt` |
 | `.github/` | PR/issue templates, CI |
 
 ## License
