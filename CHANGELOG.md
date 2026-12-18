@@ -10,6 +10,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/), versioning: [SemVer](ht
 - `/board` status command: work + board TLDR, short backlog, clickable tasks with detail, answer and back-to-board
 - AFK mode with task selection and optional keep-awake (`scripts/keep-awake.sh`)
 - `docs/rules/`: per project type rules (web app/PWA, Mac app, Android + TV, WoW addon, input, controller, settings page)
+- Migration of existing repos: scope menu (from now on / convert the past / preview), always on topic branches, migration commits marked with `Migration:` footer
 - `docs/DEPLOYMENT.md`: live (`main`) vs test (`dev`) versions, hosting and DNS checklist
 - Together mode is now silent capture mode: agent notes tasks and builds in the background
 - Owner override and "serious project" goal in `AGENTS.md`; where-to-work guidance (mobile ok, computer recommended)

@@ -13,7 +13,7 @@ This repo is a template and the frame itself: `project.config.yaml` (what) + `do
 | Situation | Mode | Read |
 |---|---|---|
 | New project from this template, config still has placeholders | **NEW** | [docs/NEW_PROJECT.md](docs/NEW_PROJECT.md) |
-| Existing repository should work like this frame | **ADOPT** | [docs/ADOPT_EXISTING_REPO.md](docs/ADOPT_EXISTING_REPO.md) |
+| Existing (or empty) repository should be migrated to this frame | **ADOPT** | [docs/ADOPT_EXISTING_REPO.md](docs/ADOPT_EXISTING_REPO.md) |
 | Project already runs on this frame | **WORK** | below |
 
 Unsure → ask one short question.

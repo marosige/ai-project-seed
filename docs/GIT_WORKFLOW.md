@@ -42,6 +42,8 @@ Conventional Commits, English, small and often. Task id in the footer: `Refs: T-
 <optional body: what and why>
 ```
 
+Migration commits (see ADOPT_EXISTING_REPO) carry the footer `Migration: <template repo>`.
+
 Types: `feat fix docs style refactor perf test build ci chore revert`. `feat` → MINOR, `fix`/`perf` → PATCH, `!`/`BREAKING CHANGE:` → MAJOR.
 Feature-branch PR title = a valid Conventional Commit (becomes the squash commit).
 

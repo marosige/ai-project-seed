@@ -43,6 +43,6 @@ Owner brings the pairing window rule; add it to `docs/rules/mac-app.md` (control
 
 ### T-005 Decide the repo name
 `chore` · group: Seed rules · blocked: needs owner
-Candidate: `ai-software-seed` (the frame covers addons, apps, bots, not only "projects"). Renaming touches `README.md`, `project.config.yaml → template.repo`, `docs/NEW_PROJECT.md`.
+Recommendation: `ai-software-seed` (the frame covers addons, apps, bots, not only "projects"). Migration commits reference `template.repo`, so a rename costs only the places below. Renaming touches `README.md`, `project.config.yaml → template.repo`, `docs/NEW_PROJECT.md`.
 
 ## Done
