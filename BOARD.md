@@ -28,6 +28,11 @@ Decided: the frame covers addons, apps and bots, so "software" fits better than 
 Your own rules are in `docs/rules/wow-addon.md` (my earlier guess is gone).
 - Test: read `docs/rules/wow-addon.md`; the Developer Options and list calculation rules should match what you want.
 
+### T-006 Verify Amphetamine control on the Mac
+`chore` · group: AFK
+`scripts/keep-awake.sh` replaces a running Amphetamine session with an indefinite one that allows display sleep and restores your usual one afterwards. Written from Amphetamine's AppleScript docs, never run on a Mac.
+- Test: with Amphetamine running, `./scripts/keep-awake.sh start --amphetamine`, check the session and that the screen can sleep, then `stop` and check the usual session is back. If `duration:0` is not "indefinite" in your version, set `AMP_AFK_OPTS` and `AMP_USUAL_OPTS` (see Amphetamine's AppleScript dictionary) and tell me.
+
 ## In progress
 
 ## Todo

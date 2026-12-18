@@ -36,6 +36,7 @@ The owner is present but busy writing or speaking: tasks, test findings, complai
    `until I'm back` = Todo first, then Backlog by priority, stopping at anything blocked or needing a decision.
    Picked Backlog items move to Todo.
 3. **Keep awake:** ask `Keep the machine awake (display may turn off)?` Yes → `./scripts/keep-awake.sh start`. No → touch no power settings.
+   **Amphetamine running on the Mac?** `start` exits with code 3: ask (menu) before anything: (1) **Reconfigure it** (recommended): replace its session with an indefinite one that allows display sleep, run `keep-awake.sh start --amphetamine`; `stop` ends it and restores the owner's usual indefinite session with the display kept on. (2) **Leave it** (screen stays on). (3) **Touch nothing.**
    On a Mac, Yes also means `./scripts/keep-awake.sh display-off` (screen off, Mac stays awake). Release only the assertion this run created.
    Only stop what you started: `./scripts/keep-awake.sh stop` when the owner says "afk off", and when the run ends.
    A cloud session has no local machine; skip the question there.

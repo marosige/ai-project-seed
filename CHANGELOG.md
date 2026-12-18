@@ -4,6 +4,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/), versioning: [SemVer](ht
 
 ## [Unreleased]
 
+### Added
+- AFK keep-awake controls a running Amphetamine: indefinite session with display sleep allowed, restored afterwards (untested on a Mac)
+
 ## [0.1.0] - 2026-12-18
 
 ### Added
