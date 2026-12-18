@@ -86,7 +86,7 @@ Acceptance of the task met · tests added/updated and passing · docs, `CHANGELO
 | File | Purpose |
 |---|---|
 | `project.config.yaml` | What to build, stack, git + agent settings |
-| `BOARD.md` | Task board: Todo, In progress, Testing, Backlog, Done |
+| `BOARD.md` | Task board: Testing, In progress, Todo, Backlog, Done |
 | `docs/WIREFRAME.md` | Screens, flows, data model |
 | `docs/DEPLOYMENT.md` | Live vs test versions, hosting, links |
 | `docs/rules/` | Rules that apply only to some project types |

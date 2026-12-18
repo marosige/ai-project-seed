@@ -15,7 +15,7 @@ Recommend **Dev only** while the project is young and the owner reviews everythi
 
 ## Status
 
-`/board` (any tool: ask "status"): TLDR of the current work and the board. Backlog shows only the 3–5 most relevant tasks; `/board backlog` shows all, `/board <words>` searches.
+`/board` (any tool: ask "status"): TLDR of the current work and the board, always in the order Testing → In progress → Todo → Backlog. Backlog shows only the 3–5 most relevant tasks; `/board backlog` shows all, `/board <words>` searches.
 Tasks are a **clickable menu**: pick one → full detail and what is unclear → answer or add a note (goes into that task, no new task) or move it → **Back to board** at any point.
 Tools without clickable menus: numbered list, reply with the number.
 

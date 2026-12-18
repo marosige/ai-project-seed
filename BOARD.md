@@ -2,7 +2,7 @@
 
 Task board, kept by the AI agent, read by the owner. Newest thinking wins: merge, split and reorder freely.
 
-**Flow:** Backlog → Todo → In progress → Testing → Done. Only the owner moves a task to **Done**.
+**Flow:** Backlog → Todo → In progress → Testing → Done. Columns are listed in the order you need to look at them: Testing first, Backlog last. Only the owner moves a task to **Done**.
 **Todo** = the owner said "you may work on this now". **Backlog** = everything else.
 
 Task format:
@@ -16,11 +16,11 @@ What and why in 1–3 lines.
 - Test: how the owner checks it (filled when it moves to Testing)
 ```
 
-## Todo
+## Testing
 
 ## In progress
 
-## Testing
+## Todo
 
 ## Backlog
 

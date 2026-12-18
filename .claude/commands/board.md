@@ -4,12 +4,12 @@ argument-hint: [backlog | <search words>]
 ---
 **1. TLDR, no prose** (read `BOARD.md` and git state; change nothing yet)
 - **Work:** branch + mode (`git config ai.branchMode`), Together/AFK, clean/dirty tree, commits ahead of `origin/dev`, what is running now.
-- **Board:** counts per column, then one line each (`T-id title · type · group`) for In progress, Testing (+ how to test), Todo (numbered), `blocked: needs owner`.
+- **Board:** counts per column, then one line each (`T-id title · type · group`) in this order: **Testing** (+ how to test), **In progress**, **Todo** (numbered), then Backlog. Mark `blocked: needs owner`.
 - **Backlog:** only the 3–5 most relevant (bugs and items tied to current work first), then `+N more`.
 - Argument `backlog`: whole Backlog, numbered. Any other argument: tasks matching those words.
 
 **2. Clickable list.** Call `AskUserQuestion` "Open a task?" with up to 4 options, one per task, label `T-id title`, description = column + one line.
-Order: needs-owner/Testing first, then Todo, then top Backlog. More than 4 tasks: add a `More…` option that shows the next 4. `Other` = type a task id or words.
+Order: **Testing, In progress, Todo, Backlog** (same as the TLDR). More than 4 tasks: add a `More…` option that shows the next 4. `Other` = type a task id or words.
 
 **3. Task detail** (after a click). Print the full task: description, acceptance, notes/history, test line, status, group. Say what is unclear or needs a decision, briefly.
 Then `AskUserQuestion` with:
